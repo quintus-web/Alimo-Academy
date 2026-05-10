@@ -1,0 +1,1069 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AfyaCheck — Understand Your SHA Cover</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;0,600;0,900;1,300;1,600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green: #1a6b3c;
+    --green-light: #2d8f56;
+    --green-pale: #e8f5ee;
+    --red: #c0392b;
+    --gold: #d4a017;
+    --dark: #0d1f16;
+    --text: #1c2e22;
+    --text-muted: #5a7a64;
+    --border: #c8ddd0;
+    --white: #ffffff;
+    --bg: #f5faf7;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(245,250,247,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 5%;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 64px;
+  }
+  .nav-logo {
+    font-family: 'Fraunces', serif;
+    font-size: 1.5rem; font-weight: 900;
+    color: var(--green);
+    letter-spacing: -0.5px;
+  }
+  .nav-logo span { color: var(--gold); }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    text-decoration: none; color: var(--text-muted);
+    font-size: 0.9rem; font-weight: 500;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--green); }
+  .nav-cta {
+    background: var(--green); color: var(--white);
+    padding: 0.5rem 1.2rem; border-radius: 8px;
+    font-size: 0.9rem; font-weight: 600;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.1s;
+  }
+  .nav-cta:hover { background: var(--green-light); transform: translateY(-1px); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    padding: 80px 5% 60px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0; z-index: 0;
+    background:
+      radial-gradient(ellipse 60% 60% at 80% 40%, rgba(26,107,60,0.08) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 50% at 20% 70%, rgba(212,160,23,0.06) 0%, transparent 70%);
+  }
+  .hero-grid {
+    position: absolute; inset: 0; z-index: 0; opacity: 0.04;
+    background-image:
+      linear-gradient(var(--green) 1px, transparent 1px),
+      linear-gradient(90deg, var(--green) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+  .hero-inner {
+    position: relative; z-index: 1;
+    max-width: 1200px; margin: 0 auto; width: 100%;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    background: var(--green-pale); border: 1px solid var(--border);
+    padding: 0.35rem 0.9rem; border-radius: 100px;
+    font-size: 0.8rem; font-weight: 600; color: var(--green);
+    margin-bottom: 1.5rem;
+    animation: fadeUp 0.6s ease both;
+  }
+  .badge-dot {
+    width: 7px; height: 7px; border-radius: 50%;
+    background: var(--green);
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(1.3); }
+  }
+  .hero h1 {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(2.8rem, 5vw, 4.2rem);
+    font-weight: 900; line-height: 1.05;
+    color: var(--dark);
+    margin-bottom: 1.2rem;
+    animation: fadeUp 0.6s 0.1s ease both;
+  }
+  .hero h1 em {
+    font-style: italic; color: var(--green);
+  }
+  .hero-sub {
+    font-size: 1.1rem; line-height: 1.7;
+    color: var(--text-muted); max-width: 480px;
+    margin-bottom: 2rem;
+    animation: fadeUp 0.6s 0.2s ease both;
+  }
+  .hero-actions {
+    display: flex; gap: 1rem; flex-wrap: wrap;
+    animation: fadeUp 0.6s 0.3s ease both;
+  }
+  .btn-primary {
+    background: var(--green); color: var(--white);
+    padding: 0.85rem 1.8rem; border-radius: 10px;
+    font-weight: 600; font-size: 0.95rem;
+    text-decoration: none; border: none; cursor: pointer;
+    transition: all 0.2s; display: inline-flex; align-items: center; gap: 0.5rem;
+  }
+  .btn-primary:hover { background: var(--green-light); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(26,107,60,0.25); }
+  .btn-secondary {
+    background: transparent; color: var(--green);
+    padding: 0.85rem 1.8rem; border-radius: 10px;
+    font-weight: 600; font-size: 0.95rem;
+    text-decoration: none; border: 2px solid var(--green);
+    cursor: pointer; transition: all 0.2s;
+  }
+  .btn-secondary:hover { background: var(--green-pale); }
+
+  .hero-stats {
+    display: flex; gap: 2.5rem; margin-top: 3rem;
+    animation: fadeUp 0.6s 0.4s ease both;
+  }
+  .stat-item { }
+  .stat-num {
+    font-family: 'Fraunces', serif;
+    font-size: 2rem; font-weight: 900; color: var(--green);
+    line-height: 1;
+  }
+  .stat-label { font-size: 0.8rem; color: var(--text-muted); margin-top: 0.2rem; }
+
+  /* HERO CARD */
+  .hero-card {
+    background: var(--white);
+    border-radius: 24px;
+    padding: 2rem;
+    border: 1px solid var(--border);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.08);
+    animation: fadeUp 0.6s 0.2s ease both;
+  }
+  .hero-card-title {
+    font-family: 'Fraunces', serif;
+    font-size: 1.1rem; font-weight: 600;
+    color: var(--dark); margin-bottom: 1.2rem;
+    display: flex; align-items: center; gap: 0.5rem;
+  }
+  .calc-label { font-size: 0.82rem; font-weight: 600; color: var(--text-muted); margin-bottom: 0.4rem; }
+  .calc-input {
+    width: 100%; padding: 0.75rem 1rem;
+    border: 1.5px solid var(--border); border-radius: 10px;
+    font-family: 'DM Sans', sans-serif; font-size: 1rem;
+    color: var(--text); background: var(--bg);
+    outline: none; transition: border-color 0.2s;
+    margin-bottom: 1rem;
+  }
+  .calc-input:focus { border-color: var(--green); }
+  .calc-select {
+    width: 100%; padding: 0.75rem 1rem;
+    border: 1.5px solid var(--border); border-radius: 10px;
+    font-family: 'DM Sans', sans-serif; font-size: 1rem;
+    color: var(--text); background: var(--bg);
+    outline: none; margin-bottom: 1rem; cursor: pointer;
+    transition: border-color 0.2s;
+  }
+  .calc-select:focus { border-color: var(--green); }
+  .calc-btn {
+    width: 100%; padding: 0.85rem;
+    background: var(--green); color: var(--white);
+    border: none; border-radius: 10px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 1rem; font-weight: 600;
+    cursor: pointer; transition: all 0.2s;
+  }
+  .calc-btn:hover { background: var(--green-light); }
+  .calc-result {
+    margin-top: 1rem; padding: 1rem;
+    background: var(--green-pale); border-radius: 10px;
+    border: 1px solid var(--border);
+    display: none;
+  }
+  .calc-result.show { display: block; }
+  .result-row {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 0.4rem 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.9rem;
+  }
+  .result-row:last-child { border-bottom: none; }
+  .result-amount { font-weight: 700; color: var(--green); font-family: 'Fraunces', serif; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* TRUST BAR */
+  .trust-bar {
+    background: var(--dark); color: rgba(255,255,255,0.6);
+    padding: 1rem 5%;
+    display: flex; align-items: center; justify-content: center;
+    gap: 3rem; font-size: 0.82rem; font-weight: 500;
+    flex-wrap: wrap;
+  }
+  .trust-item { display: flex; align-items: center; gap: 0.4rem; }
+  .trust-item svg { opacity: 0.8; }
+
+  /* SECTION STYLES */
+  section { padding: 80px 5%; }
+  .section-inner { max-width: 1200px; margin: 0 auto; }
+  .section-tag {
+    display: inline-block;
+    background: var(--green-pale); color: var(--green);
+    padding: 0.3rem 0.8rem; border-radius: 100px;
+    font-size: 0.78rem; font-weight: 700; letter-spacing: 0.05em;
+    text-transform: uppercase; margin-bottom: 1rem;
+  }
+  .section-title {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 900; line-height: 1.1;
+    color: var(--dark); margin-bottom: 1rem;
+  }
+  .section-sub {
+    font-size: 1.05rem; color: var(--text-muted);
+    line-height: 1.7; max-width: 600px;
+  }
+
+  /* FUNDS SECTION */
+  .funds-section { background: var(--white); }
+  .funds-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem; margin-top: 3rem;
+  }
+  .fund-card {
+    border-radius: 20px; padding: 2rem;
+    border: 1px solid var(--border);
+    transition: transform 0.2s, box-shadow 0.2s;
+    position: relative; overflow: hidden;
+  }
+  .fund-card:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(0,0,0,0.1); }
+  .fund-card.phf { background: linear-gradient(135deg, #e8f5ee, #d0ead9); }
+  .fund-card.shif { background: linear-gradient(135deg, #fff8e7, #fdebc8); }
+  .fund-card.eccif { background: linear-gradient(135deg, #fdecea, #fad4d0); }
+  .fund-icon {
+    width: 52px; height: 52px; border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.5rem; margin-bottom: 1.2rem;
+  }
+  .fund-card.phf .fund-icon { background: var(--green); }
+  .fund-card.shif .fund-icon { background: var(--gold); }
+  .fund-card.eccif .fund-icon { background: var(--red); }
+  .fund-name {
+    font-family: 'Fraunces', serif;
+    font-size: 1.2rem; font-weight: 700; color: var(--dark);
+    margin-bottom: 0.3rem;
+  }
+  .fund-abbr {
+    font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em;
+    text-transform: uppercase; color: var(--text-muted);
+    margin-bottom: 1rem;
+  }
+  .fund-desc { font-size: 0.9rem; line-height: 1.6; color: var(--text); margin-bottom: 1.2rem; }
+  .fund-detail { font-size: 0.82rem; color: var(--text-muted); display: flex; align-items: flex-start; gap: 0.4rem; margin-bottom: 0.4rem; }
+  .fund-detail::before { content: '→'; color: var(--green); font-weight: 700; flex-shrink: 0; }
+  .fund-badge {
+    display: inline-block; margin-top: 1rem;
+    padding: 0.3rem 0.8rem; border-radius: 100px;
+    font-size: 0.75rem; font-weight: 700;
+  }
+  .fund-card.phf .fund-badge { background: var(--green); color: white; }
+  .fund-card.shif .fund-badge { background: var(--gold); color: white; }
+  .fund-card.eccif .fund-badge { background: var(--red); color: white; }
+
+  /* BENEFITS EXPLORER */
+  .benefits-section { background: var(--bg); }
+  .search-bar {
+    display: flex; gap: 1rem; margin: 2rem 0;
+    max-width: 600px;
+  }
+  .search-input {
+    flex: 1; padding: 0.85rem 1.2rem;
+    border: 2px solid var(--border); border-radius: 12px;
+    font-family: 'DM Sans', sans-serif; font-size: 1rem;
+    outline: none; transition: border-color 0.2s; background: var(--white);
+  }
+  .search-input:focus { border-color: var(--green); }
+  .search-btn {
+    padding: 0.85rem 1.5rem;
+    background: var(--green); color: white;
+    border: none; border-radius: 12px;
+    font-family: 'DM Sans', sans-serif; font-weight: 600;
+    cursor: pointer; white-space: nowrap;
+    transition: background 0.2s;
+  }
+  .search-btn:hover { background: var(--green-light); }
+  .benefits-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1rem; margin-top: 1rem;
+  }
+  .benefit-card {
+    background: var(--white); border: 1px solid var(--border);
+    border-radius: 16px; padding: 1.5rem;
+    transition: all 0.2s;
+  }
+  .benefit-card:hover { border-color: var(--green); box-shadow: 0 8px 24px rgba(26,107,60,0.1); }
+  .benefit-top {
+    display: flex; justify-content: space-between;
+    align-items: flex-start; margin-bottom: 0.8rem;
+  }
+  .benefit-name {
+    font-weight: 700; font-size: 0.95rem; color: var(--dark);
+  }
+  .benefit-fund {
+    font-size: 0.72rem; font-weight: 700; padding: 0.2rem 0.6rem;
+    border-radius: 100px; flex-shrink: 0;
+  }
+  .benefit-fund.phf { background: #e8f5ee; color: var(--green); }
+  .benefit-fund.shif { background: #fff8e7; color: #a07010; }
+  .benefit-fund.eccif { background: #fdecea; color: var(--red); }
+  .benefit-amount {
+    font-family: 'Fraunces', serif;
+    font-size: 1.4rem; font-weight: 900; color: var(--green);
+    margin-bottom: 0.3rem;
+  }
+  .benefit-level { font-size: 0.8rem; color: var(--text-muted); }
+  .benefit-note { font-size: 0.78rem; color: var(--text-muted); margin-top: 0.8rem; padding-top: 0.8rem; border-top: 1px solid var(--border); }
+
+  /* HOW TO REGISTER */
+  .register-section { background: var(--dark); color: white; }
+  .register-section .section-title { color: white; }
+  .register-section .section-sub { color: rgba(255,255,255,0.6); }
+  .steps-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 0; margin-top: 3rem;
+    position: relative;
+  }
+  .step-card {
+    padding: 2rem 1.5rem;
+    position: relative;
+    border-right: 1px solid rgba(255,255,255,0.08);
+  }
+  .step-card:last-child { border-right: none; }
+  .step-num {
+    font-family: 'Fraunces', serif;
+    font-size: 3rem; font-weight: 900;
+    color: rgba(255,255,255,0.08); line-height: 1;
+    margin-bottom: 1rem;
+  }
+  .step-icon {
+    font-size: 1.8rem; margin-bottom: 0.8rem; display: block;
+  }
+  .step-title {
+    font-weight: 700; font-size: 0.95rem; color: white;
+    margin-bottom: 0.5rem;
+  }
+  .step-desc { font-size: 0.85rem; color: rgba(255,255,255,0.55); line-height: 1.6; }
+  .step-ussd {
+    display: inline-block; margin-top: 0.8rem;
+    background: var(--green); color: white;
+    padding: 0.3rem 0.8rem; border-radius: 8px;
+    font-size: 0.85rem; font-weight: 700; font-family: monospace;
+  }
+
+  /* FAQ */
+  .faq-section { background: var(--white); }
+  .faq-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 1rem; margin-top: 3rem;
+  }
+  .faq-item {
+    border: 1px solid var(--border); border-radius: 16px;
+    overflow: hidden; transition: border-color 0.2s;
+  }
+  .faq-item:hover { border-color: var(--green); }
+  .faq-q {
+    padding: 1.2rem 1.5rem;
+    font-weight: 600; font-size: 0.92rem;
+    color: var(--dark); cursor: pointer;
+    display: flex; justify-content: space-between; align-items: center;
+    gap: 1rem; background: var(--white);
+    user-select: none;
+  }
+  .faq-q .icon {
+    width: 28px; height: 28px; border-radius: 50%;
+    background: var(--green-pale); color: var(--green);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.2rem; font-weight: 300; flex-shrink: 0;
+    transition: transform 0.3s;
+  }
+  .faq-item.open .faq-q .icon { transform: rotate(45deg); background: var(--green); color: white; }
+  .faq-a {
+    padding: 0 1.5rem; max-height: 0; overflow: hidden;
+    transition: max-height 0.3s ease, padding 0.3s;
+    font-size: 0.88rem; line-height: 1.7; color: var(--text-muted);
+    background: var(--bg);
+  }
+  .faq-item.open .faq-a { max-height: 300px; padding: 1rem 1.5rem 1.2rem; }
+
+  /* HONEST SECTION */
+  .honest-section { background: #fff8e7; border-top: 1px solid #f0d98a; border-bottom: 1px solid #f0d98a; }
+  .honest-inner { max-width: 1200px; margin: 0 auto; }
+  .honest-header { display: flex; align-items: center; gap: 1rem; margin-bottom: 2rem; }
+  .honest-icon { font-size: 2rem; }
+  .honest-title {
+    font-family: 'Fraunces', serif;
+    font-size: 1.8rem; font-weight: 900; color: var(--dark);
+  }
+  .honest-sub { font-size: 0.9rem; color: var(--text-muted); }
+  .warnings-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; }
+  .warning-card {
+    background: white; border: 1px solid #f0d98a;
+    border-radius: 16px; padding: 1.5rem;
+  }
+  .warning-label {
+    display: flex; align-items: center; gap: 0.5rem;
+    font-weight: 700; font-size: 0.85rem; color: #a07010;
+    margin-bottom: 0.7rem;
+  }
+  .warning-text { font-size: 0.88rem; line-height: 1.6; color: var(--text); }
+
+  /* CONTACT */
+  .contact-section { background: var(--green); }
+  .contact-inner {
+    max-width: 1200px; margin: 0 auto;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center;
+  }
+  .contact-section .section-title { color: white; }
+  .contact-section .section-sub { color: rgba(255,255,255,0.7); }
+  .contacts-list { display: flex; flex-direction: column; gap: 1rem; margin-top: 2rem; }
+  .contact-item {
+    background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 14px; padding: 1.2rem 1.5rem;
+    display: flex; align-items: center; gap: 1rem;
+  }
+  .contact-emoji { font-size: 1.5rem; }
+  .contact-label { font-size: 0.78rem; color: rgba(255,255,255,0.6); }
+  .contact-value { font-weight: 600; color: white; font-size: 0.95rem; }
+  .contact-form {
+    background: white; border-radius: 20px; padding: 2rem;
+  }
+  .form-title {
+    font-family: 'Fraunces', serif;
+    font-size: 1.2rem; font-weight: 700; color: var(--dark);
+    margin-bottom: 1.2rem;
+  }
+  .form-group { margin-bottom: 1rem; }
+  .form-label { font-size: 0.82rem; font-weight: 600; color: var(--text-muted); margin-bottom: 0.4rem; display: block; }
+  .form-input, .form-textarea {
+    width: 100%; padding: 0.75rem 1rem;
+    border: 1.5px solid var(--border); border-radius: 10px;
+    font-family: 'DM Sans', sans-serif; font-size: 0.95rem;
+    outline: none; transition: border-color 0.2s; color: var(--text);
+  }
+  .form-input:focus, .form-textarea:focus { border-color: var(--green); }
+  .form-textarea { resize: vertical; min-height: 100px; }
+  .form-btn {
+    width: 100%; padding: 0.85rem;
+    background: var(--green); color: white;
+    border: none; border-radius: 10px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 1rem; font-weight: 600;
+    cursor: pointer; transition: background 0.2s;
+  }
+  .form-btn:hover { background: var(--green-light); }
+
+  /* FOOTER */
+  footer {
+    background: var(--dark); color: rgba(255,255,255,0.5);
+    padding: 2rem 5%;
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 0.82rem; flex-wrap: wrap; gap: 1rem;
+  }
+  footer .logo {
+    font-family: 'Fraunces', serif;
+    font-size: 1.2rem; font-weight: 900;
+    color: white;
+  }
+  footer .logo span { color: var(--gold); }
+  .footer-links { display: flex; gap: 1.5rem; }
+  .footer-links a { color: rgba(255,255,255,0.4); text-decoration: none; transition: color 0.2s; }
+  .footer-links a:hover { color: white; }
+  .disclaimer {
+    max-width: 1200px; margin: 0 auto;
+    padding: 1rem 5%;
+    background: var(--dark);
+    border-top: 1px solid rgba(255,255,255,0.05);
+    font-size: 0.75rem; color: rgba(255,255,255,0.3);
+    text-align: center; line-height: 1.6;
+  }
+
+  /* MOBILE */
+  @media (max-width: 900px) {
+    .hero-inner { grid-template-columns: 1fr; gap: 2rem; }
+    .funds-grid { grid-template-columns: 1fr; }
+    .faq-grid { grid-template-columns: 1fr; }
+    .contact-inner { grid-template-columns: 1fr; }
+    .steps-grid { grid-template-columns: 1fr 1fr; }
+    .nav-links { display: none; }
+    .hero-stats { gap: 1.5rem; }
+  }
+  @media (max-width: 600px) {
+    .steps-grid { grid-template-columns: 1fr; }
+    .hero-stats { flex-wrap: wrap; }
+    footer { flex-direction: column; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Afya<span>Check</span></div>
+  <ul class="nav-links">
+    <li><a href="#funds">SHA Explained</a></li>
+    <li><a href="#benefits">Benefits</a></li>
+    <li><a href="#register">How to Register</a></li>
+    <li><a href="#faq">FAQ</a></li>
+    <li><a href="#contact">Contact SHA</a></li>
+  </ul>
+  <a href="#calculator" class="nav-cta">Calculate My Contribution</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-inner">
+    <div class="hero-content">
+      <div class="hero-badge">
+        <div class="badge-dot"></div>
+        SHA / SHIF Plain English Guide — Kenya
+      </div>
+      <h1>Understand Your<br><em>SHA Cover.</em><br>No Jargon.</h1>
+      <p class="hero-sub">
+        SHA replaced NHIF in October 2024. Millions of Kenyans are registered
+        but confused. AfyaCheck explains what SHA covers, how much you pay,
+        and what to do when things go wrong — honestly.
+      </p>
+      <div class="hero-actions">
+        <a href="#calculator" class="btn-primary">
+          ⚡ Calculate My Contribution
+        </a>
+        <a href="#benefits" class="btn-secondary">Explore Benefits</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-item">
+          <div class="stat-num">19M+</div>
+          <div class="stat-label">Kenyans registered</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">8,000+</div>
+          <div class="stat-label">SHA hospitals</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">3</div>
+          <div class="stat-label">Funds to know</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MINI CALCULATOR IN HERO -->
+    <div class="hero-card" id="calculator">
+      <div class="hero-card-title">
+        🧮 SHIF Contribution Calculator
+      </div>
+      <div class="calc-label">Employment Type</div>
+      <select class="calc-select" id="empType">
+        <option value="employed">Formally Employed (Salaried)</option>
+        <option value="self">Self-Employed / Informal Sector</option>
+        <option value="unemployed">Unemployed / Student</option>
+      </select>
+      <div id="salaryRow">
+        <div class="calc-label">Gross Monthly Salary (KSh)</div>
+        <input type="number" class="calc-input" id="salaryInput" placeholder="e.g. 45000" />
+      </div>
+      <button class="calc-btn" onclick="calculate()">Calculate My Contribution</button>
+      <div class="calc-result" id="calcResult">
+        <div class="result-row">
+          <span>Monthly SHIF contribution</span>
+          <span class="result-amount" id="monthly">—</span>
+        </div>
+        <div class="result-row">
+          <span>Employer contributes</span>
+          <span class="result-amount" id="employer">—</span>
+        </div>
+        <div class="result-row">
+          <span>Total to SHA per month</span>
+          <span class="result-amount" id="total">—</span>
+        </div>
+        <div class="result-row">
+          <span>Annual contribution</span>
+          <span class="result-amount" id="annual">—</span>
+        </div>
+        <div class="result-row">
+          <span>Dependents covered</span>
+          <span class="result-amount" id="dependents">Spouse + up to 5 children</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST BAR -->
+<div class="trust-bar">
+  <div class="trust-item">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+    Based on official SHA tariffs
+  </div>
+  <div class="trust-item">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+    Updated October 2024 onwards
+  </div>
+  <div class="trust-item">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+    Honest about SHA limitations
+  </div>
+  <div class="trust-item">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+    Not affiliated with the government
+  </div>
+</div>
+
+<!-- THREE FUNDS -->
+<section class="funds-section" id="funds">
+  <div class="section-inner">
+    <div class="section-tag">SHA Explained</div>
+    <h2 class="section-title">SHA has 3 funds.<br>Here's what each does.</h2>
+    <p class="section-sub">Most Kenyans think SHA is one thing. It's actually three separate funds that work together. Knowing which fund covers what saves you confusion at the hospital.</p>
+
+    <div class="funds-grid">
+      <!-- PHF -->
+      <div class="fund-card phf">
+        <div class="fund-icon">🏥</div>
+        <div class="fund-name">Primary Healthcare Fund</div>
+        <div class="fund-abbr">PHF</div>
+        <div class="fund-desc">Covers your everyday health needs at local clinics and dispensaries. This is 100% paid by the government — you don't contribute to this fund at all.</div>
+        <div class="fund-detail">Doctor visits, basic tests, common illnesses</div>
+        <div class="fund-detail">Diabetes, hypertension management at low levels</div>
+        <div class="fund-detail">Maternal care at dispensaries and health centres</div>
+        <div class="fund-detail">Level 2 & 3 facilities only</div>
+        <div class="fund-badge">FREE — Government Funded</div>
+      </div>
+
+      <!-- SHIF -->
+      <div class="fund-card shif">
+        <div class="fund-icon">💊</div>
+        <div class="fund-name">Social Health Insurance Fund</div>
+        <div class="fund-abbr">SHIF</div>
+        <div class="fund-desc">Funded by your monthly 2.75% contribution. Covers more serious conditions, specialists, surgeries, and inpatient care at higher-level hospitals.</div>
+        <div class="fund-detail">Inpatient & outpatient at Level 4–6 hospitals</div>
+        <div class="fund-detail">Surgeries including transplants</div>
+        <div class="fund-detail">Maternity including C-sections</div>
+        <div class="fund-detail">Dental, optical, mental health</div>
+        <div class="fund-badge">2.75% of Gross Salary / Min KSh 300</div>
+      </div>
+
+      <!-- ECCIF -->
+      <div class="fund-card eccif">
+        <div class="fund-icon">🚨</div>
+        <div class="fund-name">Emergency, Chronic & Critical Illness Fund</div>
+        <div class="fund-abbr">ECCIF</div>
+        <div class="fund-desc">Activated for life-threatening emergencies and expensive chronic conditions like cancer and dialysis. Kicks in when SHIF limits are reached.</div>
+        <div class="fund-detail">Emergencies — cardiac arrest, major trauma, stroke</div>
+        <div class="fund-detail">Cancer treatment up to KSh 400,000/year</div>
+        <div class="fund-detail">Dialysis and kidney transplants</div>
+        <div class="fund-detail">Ambulance — KSh 4,500 within 25km</div>
+        <div class="fund-badge">Government Funded — Activated Automatically</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BENEFITS EXPLORER -->
+<section class="benefits-section" id="benefits">
+  <div class="section-inner">
+    <div class="section-tag">Benefits Explorer</div>
+    <h2 class="section-title">What does SHA actually pay?</h2>
+    <p class="section-sub">Real figures from the official SHA tariffs. Search for any condition or service to see how much SHA covers and which fund pays.</p>
+
+    <div class="search-bar">
+      <input type="text" class="search-input" id="benefitSearch" placeholder="Search: cancer, maternity, dialysis, dental..." oninput="filterBenefits()" />
+      <button class="search-btn" onclick="filterBenefits()">Search</button>
+    </div>
+
+    <div class="benefits-grid" id="benefitsGrid">
+      <!-- cards injected by JS -->
+    </div>
+  </div>
+</section>
+
+<!-- HONEST SECTION -->
+<section class="honest-section">
+  <div class="honest-inner">
+    <div class="section-tag" style="background:#fff3cd;color:#a07010;">⚠️ What SHA Won't Tell You</div>
+    <h2 class="section-title">The honest truth about SHA right now</h2>
+    <p class="section-sub" style="margin-bottom:2rem;">SHA was launched in October 2024 with big promises. The reality on the ground is more complicated. You deserve to know both sides.</p>
+    <div class="warnings-grid">
+      <div class="warning-card">
+        <div class="warning-label">⚠️ Hospital Rejections Happen</div>
+        <div class="warning-text">Some hospitals have been delaying or rejecting SHA claims due to unpaid bills from the government. If turned away, ask for the hospital's SHA rejection form and escalate to SHA directly at complaints@sha.go.ke</div>
+      </div>
+      <div class="warning-card">
+        <div class="warning-label">⚠️ Not All Hospitals Accept SHA</div>
+        <div class="warning-text">Some private hospitals suspended SHA services over delayed payments. Always confirm SHA acceptance before visiting a private facility. Public hospitals are more reliable for SHA coverage.</div>
+      </div>
+      <div class="warning-card">
+        <div class="warning-label">⚠️ Dependents Are NOT Auto-Added</div>
+        <div class="warning-text">Registering for SHA does not automatically cover your family. You must manually add each dependent — spouse needs a marriage certificate, children need birth certificates.</div>
+      </div>
+      <div class="warning-card">
+        <div class="warning-label">⚠️ Means Test Can Surprise You</div>
+        <div class="warning-text">If you're self-employed, the means test may give you a higher premium than KSh 300 if you over-estimate your income. Answer based on your actual household income, not aspirational figures.</div>
+      </div>
+      <div class="warning-card">
+        <div class="warning-label">⚠️ NHIF Did NOT Carry Over</div>
+        <div class="warning-text">Many Kenyans think their NHIF registration automatically converted to SHA. It did not. You must register fresh at sha.go.ke or dial *147# — your old NHIF number is no longer valid.</div>
+      </div>
+      <div class="warning-card">
+        <div class="warning-label">⚠️ Capitation Limits Are Low</div>
+        <div class="warning-text">At some Level 3–4 hospitals, SHA capitation is KSh 2,500 per visit while consultation fees alone average KSh 2,000. You may still need to top up for medication and further tests.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW TO REGISTER -->
+<section class="register-section" id="register">
+  <div class="section-inner">
+    <div class="section-tag" style="background:rgba(255,255,255,0.1);color:rgba(255,255,255,0.8);">How to Register</div>
+    <h2 class="section-title">Register for SHA in 6 steps</h2>
+    <p class="section-sub">Whether online, via USSD, or in person at a Huduma Centre. Here's the honest step-by-step with the errors people actually encounter.</p>
+
+    <div class="steps-grid">
+      <div class="step-card">
+        <div class="step-num">01</div>
+        <span class="step-icon">📱</span>
+        <div class="step-title">Choose Your Method</div>
+        <div class="step-desc">Online at afyayangu.go.ke, via USSD, or visit a Huduma Centre. Use Chrome or Firefox for the website — avoid Internet Explorer.</div>
+        <div class="step-ussd">*147#</div>
+      </div>
+      <div class="step-card">
+        <div class="step-num">02</div>
+        <span class="step-icon">🪪</span>
+        <div class="step-title">Enter ID & Phone</div>
+        <div class="step-desc">Enter your National ID number and phone number. You'll receive an OTP. You have 5 minutes to use it — don't close the page while waiting.</div>
+      </div>
+      <div class="step-card">
+        <div class="step-num">03</div>
+        <span class="step-icon">✍️</span>
+        <div class="step-title">Create Digital Signature & PIN</div>
+        <div class="step-desc">Set a 4-digit PIN you'll remember. This is used every time you access your SHA account. Avoid obvious PINs like 1234.</div>
+      </div>
+      <div class="step-card">
+        <div class="step-num">04</div>
+        <span class="step-icon">📋</span>
+        <div class="step-title">Fill Personal Details</div>
+        <div class="step-desc">Select employment status carefully — formally employed, self-employed, unemployed, student, or retired. This determines your contribution amount.</div>
+      </div>
+      <div class="step-card">
+        <div class="step-num">05</div>
+        <span class="step-icon">👨‍👩‍👧</span>
+        <div class="step-title">Add Dependents</div>
+        <div class="step-desc">Spouse needs a marriage certificate. Children under 18 need birth certificates. Over 18 must register separately first, then be linked to your account.</div>
+      </div>
+      <div class="step-card">
+        <div class="step-num">06</div>
+        <span class="step-icon">💚</span>
+        <div class="step-title">Pay via M-Pesa</div>
+        <div class="step-desc">Click "Pay" on your dashboard and enter your M-Pesa number. Self-employed members must complete the means test first before a premium is set.</div>
+      </div>
+    </div>
+
+    <div style="margin-top:2rem;padding:1.5rem;background:rgba(255,255,255,0.06);border-radius:16px;border:1px solid rgba(255,255,255,0.1);">
+      <strong style="color:white;">🔧 Common Registration Errors & Fixes</strong>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1rem;">
+        <div style="font-size:0.85rem;color:rgba(255,255,255,0.55);">
+          <strong style="color:rgba(255,255,255,0.8);">OTP not received?</strong><br>
+          Wait 2 minutes before requesting a new one. Do not close the page.
+        </div>
+        <div style="font-size:0.85rem;color:rgba(255,255,255,0.55);">
+          <strong style="color:rgba(255,255,255,0.8);">ID not found in system?</strong><br>
+          Newly issued IDs may not be in the SHA/IPRS database yet. Visit a Huduma Centre.
+        </div>
+        <div style="font-size:0.85rem;color:rgba(255,255,255,0.55);">
+          <strong style="color:rgba(255,255,255,0.8);">Premium too high?</strong><br>
+          Re-take the means test with accurate household income — not overestimated figures.
+        </div>
+        <div style="font-size:0.85rem;color:rgba(255,255,255,0.55);">
+          <strong style="color:rgba(255,255,255,0.8);">Portal not loading?</strong><br>
+          Use Chrome or Firefox. Clear cache. Try afyayangu.go.ke on a different network.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq-section" id="faq">
+  <div class="section-inner">
+    <div class="section-tag">Frequently Asked Questions</div>
+    <h2 class="section-title">Questions Kenyans are<br>actually asking</h2>
+    <p class="section-sub">Real questions, honest answers. No government PR language.</p>
+
+    <div class="faq-grid" id="faqGrid">
+      <!-- injected by JS -->
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+  <div class="contact-inner">
+    <div>
+      <div class="section-tag" style="background:rgba(255,255,255,0.15);color:white;">Contact SHA</div>
+      <h2 class="section-title">Official SHA contacts</h2>
+      <p class="section-sub">When you have a problem, use these official channels — not unofficial WhatsApp numbers or pages.</p>
+
+      <div class="contacts-list">
+        <div class="contact-item">
+          <div class="contact-emoji">📞</div>
+          <div>
+            <div class="contact-label">Toll-free number</div>
+            <div class="contact-value">0800 720 601</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-emoji">📱</div>
+          <div>
+            <div class="contact-label">USSD / SMS</div>
+            <div class="contact-value">*147# or SMS to 147</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-emoji">📧</div>
+          <div>
+            <div class="contact-label">General queries</div>
+            <div class="contact-value">info@sha.go.ke</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-emoji">⚠️</div>
+          <div>
+            <div class="contact-label">File a complaint</div>
+            <div class="contact-value">complaints@sha.go.ke</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-emoji">🔍</div>
+          <div>
+            <div class="contact-label">Report SHA fraud</div>
+            <div class="contact-value">fraud@sha.go.ke</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="contact-form">
+      <div class="form-title">Ask AfyaCheck a question</div>
+      <div class="form-group">
+        <label class="form-label">Your Name</label>
+        <input type="text" class="form-input" placeholder="e.g. John Kamau" />
+      </div>
+      <div class="form-group">
+        <label class="form-label">Phone / Email</label>
+        <input type="text" class="form-input" placeholder="0712 345 678 or email@example.com" />
+      </div>
+      <div class="form-group">
+        <label class="form-label">Your SHA Question</label>
+        <textarea class="form-textarea" placeholder="e.g. Does SHA cover my mother's dialysis? She's a dependent on my account..."></textarea>
+      </div>
+      <button class="form-btn" onclick="submitForm()">Send Question →</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="logo">Afya<span>Check</span></div>
+  <div>Not affiliated with SHA or the Kenyan government. Information based on official SHA tariffs and public records.</div>
+  <div class="footer-links">
+    <a href="#funds">SHA Explained</a>
+    <a href="#benefits">Benefits</a>
+    <a href="#faq">FAQ</a>
+  </div>
+</footer>
+<div class="disclaimer">
+  AfyaCheck is an independent information platform. We are not affiliated with the Social Health Authority (SHA), the Ministry of Health, or the Kenyan government.
+  Information on this site is based on publicly available official SHA tariffs and documents. For official SHA guidance, always visit sha.go.ke or call 0800 720 601.
+  SHA benefits and tariffs may change — always verify with SHA directly before making healthcare decisions.
+</div>
+
+<script>
+// CALCULATOR
+function calculate() {
+  const type = document.getElementById('empType').value;
+  const salary = parseFloat(document.getElementById('salaryInput').value) || 0;
+  const result = document.getElementById('calcResult');
+  let monthly, employer, total, annual;
+
+  if (type === 'unemployed') {
+    monthly = 300;
+    employer = 0;
+    total = 300;
+    annual = 3600;
+    document.getElementById('employer').textContent = 'N/A';
+  } else if (type === 'self') {
+    const calc = Math.max(salary * 0.0275, 300);
+    monthly = Math.round(calc);
+    employer = 0;
+    total = monthly;
+    annual = monthly * 12;
+    document.getElementById('employer').textContent = 'N/A (self-employed)';
+  } else {
+    const emp = Math.max(salary * 0.0275, 300);
+    monthly = Math.round(emp);
+    employer = Math.round(emp);
+    total = monthly + employer;
+    annual = monthly * 12;
+    document.getElementById('employer').textContent = 'KSh ' + employer.toLocaleString();
+  }
+
+  document.getElementById('monthly').textContent = 'KSh ' + monthly.toLocaleString();
+  document.getElementById('total').textContent = 'KSh ' + total.toLocaleString();
+  document.getElementById('annual').textContent = 'KSh ' + annual.toLocaleString();
+
+  result.classList.add('show');
+}
+
+document.getElementById('empType').addEventListener('change', function() {
+  document.getElementById('salaryRow').style.display =
+    this.value === 'unemployed' ? 'none' : 'block';
+  document.getElementById('calcResult').classList.remove('show');
+});
+
+// BENEFITS DATA
+const benefits = [
+  { name: "Normal Delivery & Newborn Care", fund: "shif", amount: "KSh 10,000", level: "Level 4–6 hospitals", note: "Includes midwifery, ward stay up to 48 hours, newborn immunisation" },
+  { name: "Caesarean Section (C-Section)", fund: "shif", amount: "KSh 28,000+", level: "Level 4–6 hospitals", note: "Emergency C-sections also covered under ECCIF" },
+  { name: "Cancer Treatment", fund: "eccif", amount: "KSh 300,000/yr", level: "Level 5–6 hospitals", note: "Plus KSh 100,000 for diagnostics. Treatment abroad up to KSh 500,000/yr" },
+  { name: "Open Heart Surgery", fund: "eccif", amount: "KSh 952,000", level: "Level 6 hospitals", note: "Up from NHIF's maximum of KSh 450,000" },
+  { name: "Kidney Transplant", fund: "eccif", amount: "KSh 480,000+", level: "Level 6 hospitals", note: "Covers donor nephrectomy, pre-transplant evaluation, and post-operative care" },
+  { name: "Dialysis (per session)", fund: "eccif", amount: "KSh 32,600", level: "Level 4–6 hospitals", note: "Hemodiafiltration rates may vary. Chronic dialysis patients covered" },
+  { name: "Outpatient Doctor Visit", fund: "phf", amount: "Free", level: "Level 2–3 facilities", note: "KSh 900 capitation per person per year covers unlimited visits" },
+  { name: "Ambulance (within 25km)", fund: "eccif", amount: "KSh 4,500", level: "All Kenya", note: "Beyond 25km: KSh 75 per km. Call the National Ambulance Call Centre" },
+  { name: "Inpatient Hospital Stay", fund: "shif", amount: "Per tariff", level: "Level 4–6 hospitals", note: "Includes bed, nursing care, diagnostics, specialist consultations" },
+  { name: "Dental Treatment", fund: "shif", amount: "Covered", level: "Level 4–6 hospitals", note: "Consultation, root canal, crowns, fillings, X-rays, extractions" },
+  { name: "Optical / Eye Care", fund: "shif", amount: "Covered", level: "Level 4–6 hospitals", note: "Eye testing, glasses for refractive errors, frames and lenses" },
+  { name: "Mental Health Care", fund: "shif", amount: "Covered", level: "Level 4–6 hospitals", note: "Inpatient and outpatient mental health services included" },
+  { name: "Major Trauma", fund: "eccif", amount: "Up to KSh 93,163", level: "All hospitals", note: "KSh 13,614 for diagnostics + KSh 79,549 for treatment" },
+  { name: "Cardiac Arrest Emergency", fund: "eccif", amount: "Up to KSh 102,915", level: "All hospitals", note: "KSh 5,015 for investigations + KSh 97,900 for management" },
+  { name: "Antenatal Care", fund: "shif", amount: "Covered", level: "Level 4–6 hospitals", note: "Checkups, tests, scans, supplements throughout pregnancy" },
+  { name: "PET Scan / PSMA Scan", fund: "eccif", amount: "Fully Covered", level: "Level 6 hospitals", note: "SHA covers these in full — a significant upgrade from NHIF" },
+  { name: "Surgical Procedures", fund: "shif", amount: "Per tariff", level: "Level 4–6 hospitals", note: "All procedures including minor, major and specialized surgeries" },
+  { name: "Overseas Treatment", fund: "shif", amount: "KSh 500,000/yr", level: "International", note: "For conditions not treatable in Kenya. Covers patient and organ donor" },
+];
+
+function renderBenefits(list) {
+  const grid = document.getElementById('benefitsGrid');
+  grid.innerHTML = list.map(b => `
+    <div class="benefit-card">
+      <div class="benefit-top">
+        <div class="benefit-name">${b.name}</div>
+        <div class="benefit-fund ${b.fund}">${b.fund.toUpperCase()}</div>
+      </div>
+      <div class="benefit-amount">${b.amount}</div>
+      <div class="benefit-level">📍 ${b.level}</div>
+      <div class="benefit-note">ℹ️ ${b.note}</div>
+    </div>
+  `).join('');
+}
+
+function filterBenefits() {
+  const q = document.getElementById('benefitSearch').value.toLowerCase();
+  const filtered = q ? benefits.filter(b =>
+    b.name.toLowerCase().includes(q) ||
+    b.note.toLowerCase().includes(q) ||
+    b.fund.toLowerCase().includes(q)
+  ) : benefits;
+  renderBenefits(filtered);
+}
+
+renderBenefits(benefits);
+
+// FAQ DATA
+const faqs = [
+  {
+    q: "Does my NHIF registration automatically convert to SHA?",
+    a: "No. NHIF was officially phased out on 1st October 2024. Your old NHIF number and card no longer work. You must register freshly with SHA at afyayangu.go.ke or by dialling *147#. This catches many people off guard when they arrive at a hospital expecting coverage."
+  },
+  {
+    q: "The hospital said SHA won't cover me. What do I do?",
+    a: "First confirm your SHA registration is active and your contributions are up to date. If they are and you're still being denied, ask the hospital for a written reason. Then report it to SHA at complaints@sha.go.ke or call 0800 720 601. Some hospitals have unlawfully denied eligible patients."
+  },
+  {
+    q: "Are my spouse and children automatically covered under my SHA?",
+    a: "No. You must manually add each dependent. Your spouse requires a marriage certificate. Children under 18 need birth certificates. Children aged 21–25 need proof of school enrolment. Children over 18 must first register their own SHA account before you can link them as a dependent."
+  },
+  {
+    q: "What's the difference between SHA and SHIF?",
+    a: "SHA (Social Health Authority) is the government body that manages the whole system. SHIF (Social Health Insurance Fund) is one of the three funds within SHA — it's the one funded by your 2.75% monthly contribution and covers Level 4–6 hospital services. SHA also manages the PHF (free primary care) and ECCIF (emergencies and critical illness)."
+  },
+  {
+    q: "I'm self-employed. How much do I pay?",
+    a: "You complete a means test on the SHA portal that assesses your household income, size, assets and expenses. Your monthly premium starts at KSh 300 and goes up based on your declared income. Important: answer honestly based on actual income — overestimating leads to a higher premium that you're legally obligated to pay."
+  },
+  {
+    q: "What happens if I miss my monthly SHA payment?",
+    a: "Missing payments attracts a 2% penalty on unpaid amounts. More critically, you may be unable to access SHIF-covered services at Level 4–6 hospitals until you're up to date. Primary care at Level 2–3 facilities remains free regardless, as it's government funded through the PHF."
+  },
+  {
+    q: "Does SHA cover treatment abroad?",
+    a: "Yes, but only for conditions that cannot be treated in Kenya. The cover is up to KSh 500,000 per person per year through SHIF, and covers both the patient and organ donor where applicable. You need prior authorisation from SHA before travelling for treatment."
+  },
+  {
+    q: "Can a private hospital refuse to accept SHA?",
+    a: "An SHA-contracted hospital cannot legally refuse an eligible member. However, some private hospitals suspended services over delayed SHA payments. If refused, ask if the hospital is SHA-contracted. If yes, get the refusal in writing and report it to SHA. If no, they are not obligated to accept SHA."
+  },
+];
+
+const faqGrid = document.getElementById('faqGrid');
+faqGrid.innerHTML = faqs.map((f, i) => `
+  <div class="faq-item" id="faq-${i}">
+    <div class="faq-q" onclick="toggleFaq(${i})">
+      ${f.q}
+      <div class="icon">+</div>
+    </div>
+    <div class="faq-a">${f.a}</div>
+  </div>
+`).join('');
+
+function toggleFaq(i) {
+  const item = document.getElementById('faq-' + i);
+  item.classList.toggle('open');
+}
+
+function submitForm() {
+  alert('Thank you! Your question has been received. We will respond within 24 hours.\n\nFor urgent SHA issues, call 0800 720 601 (toll-free) or email complaints@sha.go.ke');
+}
+</script>
+</body>
+</html>
