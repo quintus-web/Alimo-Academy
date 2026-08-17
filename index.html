@@ -3,1067 +3,1010 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AfyaCheck — Understand Your SHA Cover</title>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;0,600;0,900;1,300;1,600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<title>Alimo Nyamira Academy — Better Your Best | Bonyamatuta Cha, Nyamira</title>
+<meta name="description" content="Alimo Nyamira Academy is a CBC day school in Bonyamatuta Cha, West Mugirango, Nyamira County — taking learners from Pre-Primary through Junior School. Better Your Best.">
+<meta property="og:title" content="Alimo Nyamira Academy — Better Your Best">
+<meta property="og:description" content="A CBC day school in the heart of Nyamira's tea highlands, guiding learners from Pre-Primary through Junior School.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230B3D91'/%3E%3Ctext x='50' y='68' font-size='56' font-family='Georgia,serif' fill='%23A8CCF5' text-anchor='middle'%3EA%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --green: #1a6b3c;
-    --green-light: #2d8f56;
-    --green-pale: #e8f5ee;
-    --red: #c0392b;
-    --gold: #d4a017;
-    --dark: #0d1f16;
-    --text: #1c2e22;
-    --text-muted: #5a7a64;
-    --border: #c8ddd0;
-    --white: #ffffff;
-    --bg: #f5faf7;
-  }
+/* ============================================================
+   TOKENS
+   ============================================================ */
+:root{
+  --blue-deep:#0B3D91;
+  --blue-700:#1548B0;
+  --blue-600:#1A56C8;
+  --blue-mid:#3B7FE0;
+  --blue-400:#6BA4E8;
+  --blue-300:#A8CCF5;
+  --sky:#F5F9FF;
+  --sky-card:#FFFFFF;
+  --ink:#0F1A3A;
+  --ink-soft:#4A5B7A;
+  --line:rgba(15,26,58,0.1);
+  --line-on-dark:rgba(255,255,255,0.2);
+  --shadow-sm:0 1px 2px rgba(15,26,58,0.06);
+  --shadow-md:0 10px 28px rgba(15,26,58,0.08);
+  --shadow-lg:0 24px 56px rgba(15,26,58,0.14);
+  --radius-sm:8px;
+  --radius-md:14px;
+  --radius-lg:24px;
+  --container:1180px;
+  --font-display:'Fraunces', Georgia, 'Times New Roman', serif;
+  --font-body:'Work Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --header-h:76px;
+}
 
-  * { margin: 0; padding: 0; box-sizing: border-box; }
+/* ============================================================
+   RESET / BASE
+   ============================================================ */
+*,*::before,*::after{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{margin:0;font-family:var(--font-body);color:var(--ink-soft);background:var(--sky);line-height:1.65;-webkit-font-smoothing:antialiased;}
+img,svg{display:block;max-width:100%;}
+a{color:inherit;text-decoration:none;}
+ul,ol{margin:0;padding:0;list-style:none;}
+button{font-family:inherit;cursor:pointer;}
+h1,h2,h3,h4,p{margin:0;}
+section{position:relative;}
+:focus-visible{outline:3px solid var(--blue-400);outline-offset:3px;}
+.container{max-width:var(--container);margin:0 auto;padding:0 24px;}
 
-  html { scroll-behavior: smooth; }
+h1,h2,h3{font-family:var(--font-display);color:var(--ink);font-weight:600;letter-spacing:-0.01em;}
+h2{font-size:clamp(2rem,3.6vw,2.85rem);line-height:1.12;}
+h3{font-size:1.3rem;line-height:1.3;}
+.lead{font-size:1.08rem;color:var(--ink-soft);max-width:60ch;}
 
-  body {
-    font-family: 'DM Sans', sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    overflow-x: hidden;
-  }
+.eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  font-family:var(--font-body);font-weight:700;font-size:0.76rem;
+  letter-spacing:0.14em;text-transform:uppercase;color:var(--blue-700);
+  margin-bottom:14px;
+}
+.eyebrow::before{content:"";width:22px;height:2px;background:var(--blue-600);display:inline-block;}
+.eyebrow--on-dark{color:var(--blue-300);}
+.eyebrow--on-dark::before{background:var(--blue-300);}
 
-  /* NAV */
-  nav {
-    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-    background: rgba(245,250,247,0.92);
-    backdrop-filter: blur(12px);
-    border-bottom: 1px solid var(--border);
-    padding: 0 5%;
-    display: flex; align-items: center; justify-content: space-between;
-    height: 64px;
-  }
-  .nav-logo {
-    font-family: 'Fraunces', serif;
-    font-size: 1.5rem; font-weight: 900;
-    color: var(--green);
-    letter-spacing: -0.5px;
-  }
-  .nav-logo span { color: var(--gold); }
-  .nav-links { display: flex; gap: 2rem; list-style: none; }
-  .nav-links a {
-    text-decoration: none; color: var(--text-muted);
-    font-size: 0.9rem; font-weight: 500;
-    transition: color 0.2s;
-  }
-  .nav-links a:hover { color: var(--green); }
-  .nav-cta {
-    background: var(--green); color: var(--white);
-    padding: 0.5rem 1.2rem; border-radius: 8px;
-    font-size: 0.9rem; font-weight: 600;
-    text-decoration: none;
-    transition: background 0.2s, transform 0.1s;
-  }
-  .nav-cta:hover { background: var(--green-light); transform: translateY(-1px); }
+.section-head{max-width:720px;margin-bottom:48px;}
+.section-head.center{margin-left:auto;margin-right:auto;text-align:center;}
+.section-head.center .eyebrow::before{display:none;}
 
-  /* HERO */
-  .hero {
-    min-height: 100vh;
-    display: flex; align-items: center;
-    padding: 80px 5% 60px;
-    position: relative;
-    overflow: hidden;
-  }
-  .hero-bg {
-    position: absolute; inset: 0; z-index: 0;
-    background:
-      radial-gradient(ellipse 60% 60% at 80% 40%, rgba(26,107,60,0.08) 0%, transparent 70%),
-      radial-gradient(ellipse 40% 50% at 20% 70%, rgba(212,160,23,0.06) 0%, transparent 70%);
-  }
-  .hero-grid {
-    position: absolute; inset: 0; z-index: 0; opacity: 0.04;
-    background-image:
-      linear-gradient(var(--green) 1px, transparent 1px),
-      linear-gradient(90deg, var(--green) 1px, transparent 1px);
-    background-size: 48px 48px;
-  }
-  .hero-inner {
-    position: relative; z-index: 1;
-    max-width: 1200px; margin: 0 auto; width: 100%;
-    display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center;
-  }
-  .hero-badge {
-    display: inline-flex; align-items: center; gap: 0.5rem;
-    background: var(--green-pale); border: 1px solid var(--border);
-    padding: 0.35rem 0.9rem; border-radius: 100px;
-    font-size: 0.8rem; font-weight: 600; color: var(--green);
-    margin-bottom: 1.5rem;
-    animation: fadeUp 0.6s ease both;
-  }
-  .badge-dot {
-    width: 7px; height: 7px; border-radius: 50%;
-    background: var(--green);
-    animation: pulse 2s infinite;
-  }
-  @keyframes pulse {
-    0%, 100% { opacity: 1; transform: scale(1); }
-    50% { opacity: 0.5; transform: scale(1.3); }
-  }
-  .hero h1 {
-    font-family: 'Fraunces', serif;
-    font-size: clamp(2.8rem, 5vw, 4.2rem);
-    font-weight: 900; line-height: 1.05;
-    color: var(--dark);
-    margin-bottom: 1.2rem;
-    animation: fadeUp 0.6s 0.1s ease both;
-  }
-  .hero h1 em {
-    font-style: italic; color: var(--green);
-  }
-  .hero-sub {
-    font-size: 1.1rem; line-height: 1.7;
-    color: var(--text-muted); max-width: 480px;
-    margin-bottom: 2rem;
-    animation: fadeUp 0.6s 0.2s ease both;
-  }
-  .hero-actions {
-    display: flex; gap: 1rem; flex-wrap: wrap;
-    animation: fadeUp 0.6s 0.3s ease both;
-  }
-  .btn-primary {
-    background: var(--green); color: var(--white);
-    padding: 0.85rem 1.8rem; border-radius: 10px;
-    font-weight: 600; font-size: 0.95rem;
-    text-decoration: none; border: none; cursor: pointer;
-    transition: all 0.2s; display: inline-flex; align-items: center; gap: 0.5rem;
-  }
-  .btn-primary:hover { background: var(--green-light); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(26,107,60,0.25); }
-  .btn-secondary {
-    background: transparent; color: var(--green);
-    padding: 0.85rem 1.8rem; border-radius: 10px;
-    font-weight: 600; font-size: 0.95rem;
-    text-decoration: none; border: 2px solid var(--green);
-    cursor: pointer; transition: all 0.2s;
-  }
-  .btn-secondary:hover { background: var(--green-pale); }
+section{padding:clamp(4rem,8vw,6.5rem) 0;}
 
-  .hero-stats {
-    display: flex; gap: 2.5rem; margin-top: 3rem;
-    animation: fadeUp 0.6s 0.4s ease both;
-  }
-  .stat-item { }
-  .stat-num {
-    font-family: 'Fraunces', serif;
-    font-size: 2rem; font-weight: 900; color: var(--green);
-    line-height: 1;
-  }
-  .stat-label { font-size: 0.8rem; color: var(--text-muted); margin-top: 0.2rem; }
+/* Buttons */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  padding:14px 26px;border-radius:999px;font-weight:600;font-size:0.96rem;
+  border:1.5px solid transparent;transition:transform .18s ease, box-shadow .18s ease, background .18s ease, color .18s ease, border-color .18s ease;
+  white-space:nowrap;
+}
+.btn svg{width:18px;height:18px;flex-shrink:0;}
+.btn-primary{background:var(--blue-600);color:#fff;box-shadow:var(--shadow-sm);}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:var(--shadow-md);}
+.btn-outline{border-color:var(--line-on-dark);color:#fff;background:transparent;}
+.btn-outline:hover{background:rgba(255,255,255,0.1);transform:translateY(-2px);}
+.btn-outline-dark{border-color:var(--blue-deep);color:var(--blue-deep);background:transparent;}
+.btn-outline-dark:hover{background:var(--blue-deep);color:#fff;transform:translateY(-2px);}
+.btn-clay{background:var(--blue-700);color:#fff;box-shadow:var(--shadow-sm);}
+.btn-clay:hover{transform:translateY(-2px);box-shadow:var(--shadow-md);background:var(--blue-deep);}
+.btn-block{width:100%;}
 
-  /* HERO CARD */
-  .hero-card {
-    background: var(--white);
-    border-radius: 24px;
-    padding: 2rem;
-    border: 1px solid var(--border);
-    box-shadow: 0 20px 60px rgba(0,0,0,0.08);
-    animation: fadeUp 0.6s 0.2s ease both;
-  }
-  .hero-card-title {
-    font-family: 'Fraunces', serif;
-    font-size: 1.1rem; font-weight: 600;
-    color: var(--dark); margin-bottom: 1.2rem;
-    display: flex; align-items: center; gap: 0.5rem;
-  }
-  .calc-label { font-size: 0.82rem; font-weight: 600; color: var(--text-muted); margin-bottom: 0.4rem; }
-  .calc-input {
-    width: 100%; padding: 0.75rem 1rem;
-    border: 1.5px solid var(--border); border-radius: 10px;
-    font-family: 'DM Sans', sans-serif; font-size: 1rem;
-    color: var(--text); background: var(--bg);
-    outline: none; transition: border-color 0.2s;
-    margin-bottom: 1rem;
-  }
-  .calc-input:focus { border-color: var(--green); }
-  .calc-select {
-    width: 100%; padding: 0.75rem 1rem;
-    border: 1.5px solid var(--border); border-radius: 10px;
-    font-family: 'DM Sans', sans-serif; font-size: 1rem;
-    color: var(--text); background: var(--bg);
-    outline: none; margin-bottom: 1rem; cursor: pointer;
-    transition: border-color 0.2s;
-  }
-  .calc-select:focus { border-color: var(--green); }
-  .calc-btn {
-    width: 100%; padding: 0.85rem;
-    background: var(--green); color: var(--white);
-    border: none; border-radius: 10px;
-    font-family: 'DM Sans', sans-serif;
-    font-size: 1rem; font-weight: 600;
-    cursor: pointer; transition: all 0.2s;
-  }
-  .calc-btn:hover { background: var(--green-light); }
-  .calc-result {
-    margin-top: 1rem; padding: 1rem;
-    background: var(--green-pale); border-radius: 10px;
-    border: 1px solid var(--border);
-    display: none;
-  }
-  .calc-result.show { display: block; }
-  .result-row {
-    display: flex; justify-content: space-between; align-items: center;
-    padding: 0.4rem 0;
-    border-bottom: 1px solid var(--border);
-    font-size: 0.9rem;
-  }
-  .result-row:last-child { border-bottom: none; }
-  .result-amount { font-weight: 700; color: var(--green); font-family: 'Fraunces', serif; }
+/* Reveal on scroll */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease, transform .7s ease;}
+.reveal.is-visible{opacity:1;transform:translateY(0);}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto;}
+  .reveal{transition:none;opacity:1;transform:none;}
+}
 
-  @keyframes fadeUp {
-    from { opacity: 0; transform: translateY(24px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
+/* ============================================================
+   HEADER / NAV
+   ============================================================ */
+.site-header{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  height:var(--header-h);display:flex;align-items:center;
+  background:rgba(245,249,255,0.0);
+  transition:background .25s ease, box-shadow .25s ease, backdrop-filter .25s ease;
+}
+.site-header.is-scrolled{
+  background:rgba(245,249,255,0.92);backdrop-filter:blur(10px);
+  box-shadow:0 1px 0 var(--line);
+}
+.site-header .container{display:flex;align-items:center;justify-content:space-between;width:100%;}
+.brand{display:flex;align-items:center;gap:12px;font-family:var(--font-display);font-weight:600;font-size:1.05rem;color:var(--blue-deep);}
+.brand__mark{width:38px;height:38px;border-radius:9px;background:var(--blue-deep);color:var(--blue-300);display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-weight:700;font-size:1.15rem;flex-shrink:0;}
+.brand__text{display:flex;flex-direction:column;line-height:1.15;}
+.brand__text small{font-family:var(--font-body);font-weight:600;font-size:0.62rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--blue-700);}
 
-  /* TRUST BAR */
-  .trust-bar {
-    background: var(--dark); color: rgba(255,255,255,0.6);
-    padding: 1rem 5%;
-    display: flex; align-items: center; justify-content: center;
-    gap: 3rem; font-size: 0.82rem; font-weight: 500;
-    flex-wrap: wrap;
-  }
-  .trust-item { display: flex; align-items: center; gap: 0.4rem; }
-  .trust-item svg { opacity: 0.8; }
+.nav{display:flex;align-items:center;gap:34px;}
+.nav__links{display:flex;gap:30px;}
+.nav__links a{font-weight:500;font-size:0.94rem;color:var(--ink);position:relative;padding:6px 0;}
+.nav__links a::after{content:"";position:absolute;left:0;bottom:0;width:0;height:2px;background:var(--blue-600);transition:width .2s ease;}
+.nav__links a:hover::after{width:100%;}
+.nav__cta{display:flex;align-items:center;gap:14px;}
+.nav__cta .btn{padding:11px 22px;font-size:0.9rem;}
 
-  /* SECTION STYLES */
-  section { padding: 80px 5%; }
-  .section-inner { max-width: 1200px; margin: 0 auto; }
-  .section-tag {
-    display: inline-block;
-    background: var(--green-pale); color: var(--green);
-    padding: 0.3rem 0.8rem; border-radius: 100px;
-    font-size: 0.78rem; font-weight: 700; letter-spacing: 0.05em;
-    text-transform: uppercase; margin-bottom: 1rem;
-  }
-  .section-title {
-    font-family: 'Fraunces', serif;
-    font-size: clamp(2rem, 4vw, 3rem);
-    font-weight: 900; line-height: 1.1;
-    color: var(--dark); margin-bottom: 1rem;
-  }
-  .section-sub {
-    font-size: 1.05rem; color: var(--text-muted);
-    line-height: 1.7; max-width: 600px;
-  }
+.nav-toggle{display:none;width:42px;height:42px;border-radius:9px;border:1.5px solid var(--line);background:var(--sky-card);align-items:center;justify-content:center;}
+.nav-toggle svg{width:20px;height:20px;color:var(--blue-deep);}
 
-  /* FUNDS SECTION */
-  .funds-section { background: var(--white); }
-  .funds-grid {
-    display: grid; grid-template-columns: repeat(3, 1fr);
-    gap: 1.5rem; margin-top: 3rem;
+@media (max-width: 920px){
+  .nav__links{
+    position:fixed;top:var(--header-h);left:0;right:0;
+    flex-direction:column;gap:0;background:var(--sky-card);
+    box-shadow:var(--shadow-md);
+    max-height:0;overflow:hidden;transition:max-height .3s ease;
   }
-  .fund-card {
-    border-radius: 20px; padding: 2rem;
-    border: 1px solid var(--border);
-    transition: transform 0.2s, box-shadow 0.2s;
-    position: relative; overflow: hidden;
-  }
-  .fund-card:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(0,0,0,0.1); }
-  .fund-card.phf { background: linear-gradient(135deg, #e8f5ee, #d0ead9); }
-  .fund-card.shif { background: linear-gradient(135deg, #fff8e7, #fdebc8); }
-  .fund-card.eccif { background: linear-gradient(135deg, #fdecea, #fad4d0); }
-  .fund-icon {
-    width: 52px; height: 52px; border-radius: 14px;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 1.5rem; margin-bottom: 1.2rem;
-  }
-  .fund-card.phf .fund-icon { background: var(--green); }
-  .fund-card.shif .fund-icon { background: var(--gold); }
-  .fund-card.eccif .fund-icon { background: var(--red); }
-  .fund-name {
-    font-family: 'Fraunces', serif;
-    font-size: 1.2rem; font-weight: 700; color: var(--dark);
-    margin-bottom: 0.3rem;
-  }
-  .fund-abbr {
-    font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em;
-    text-transform: uppercase; color: var(--text-muted);
-    margin-bottom: 1rem;
-  }
-  .fund-desc { font-size: 0.9rem; line-height: 1.6; color: var(--text); margin-bottom: 1.2rem; }
-  .fund-detail { font-size: 0.82rem; color: var(--text-muted); display: flex; align-items: flex-start; gap: 0.4rem; margin-bottom: 0.4rem; }
-  .fund-detail::before { content: '→'; color: var(--green); font-weight: 700; flex-shrink: 0; }
-  .fund-badge {
-    display: inline-block; margin-top: 1rem;
-    padding: 0.3rem 0.8rem; border-radius: 100px;
-    font-size: 0.75rem; font-weight: 700;
-  }
-  .fund-card.phf .fund-badge { background: var(--green); color: white; }
-  .fund-card.shif .fund-badge { background: var(--gold); color: white; }
-  .fund-card.eccif .fund-badge { background: var(--red); color: white; }
+  .nav__links.is-open{max-height:420px;}
+  .nav__links a{padding:16px 24px;border-bottom:1px solid var(--line);width:100%;}
+  .nav__cta .btn-outline-dark{display:none;}
+  .nav-toggle{display:flex;}
+}
 
-  /* BENEFITS EXPLORER */
-  .benefits-section { background: var(--bg); }
-  .search-bar {
-    display: flex; gap: 1rem; margin: 2rem 0;
-    max-width: 600px;
-  }
-  .search-input {
-    flex: 1; padding: 0.85rem 1.2rem;
-    border: 2px solid var(--border); border-radius: 12px;
-    font-family: 'DM Sans', sans-serif; font-size: 1rem;
-    outline: none; transition: border-color 0.2s; background: var(--white);
-  }
-  .search-input:focus { border-color: var(--green); }
-  .search-btn {
-    padding: 0.85rem 1.5rem;
-    background: var(--green); color: white;
-    border: none; border-radius: 12px;
-    font-family: 'DM Sans', sans-serif; font-weight: 600;
-    cursor: pointer; white-space: nowrap;
-    transition: background 0.2s;
-  }
-  .search-btn:hover { background: var(--green-light); }
-  .benefits-grid {
-    display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-    gap: 1rem; margin-top: 1rem;
-  }
-  .benefit-card {
-    background: var(--white); border: 1px solid var(--border);
-    border-radius: 16px; padding: 1.5rem;
-    transition: all 0.2s;
-  }
-  .benefit-card:hover { border-color: var(--green); box-shadow: 0 8px 24px rgba(26,107,60,0.1); }
-  .benefit-top {
-    display: flex; justify-content: space-between;
-    align-items: flex-start; margin-bottom: 0.8rem;
-  }
-  .benefit-name {
-    font-weight: 700; font-size: 0.95rem; color: var(--dark);
-  }
-  .benefit-fund {
-    font-size: 0.72rem; font-weight: 700; padding: 0.2rem 0.6rem;
-    border-radius: 100px; flex-shrink: 0;
-  }
-  .benefit-fund.phf { background: #e8f5ee; color: var(--green); }
-  .benefit-fund.shif { background: #fff8e7; color: #a07010; }
-  .benefit-fund.eccif { background: #fdecea; color: var(--red); }
-  .benefit-amount {
-    font-family: 'Fraunces', serif;
-    font-size: 1.4rem; font-weight: 900; color: var(--green);
-    margin-bottom: 0.3rem;
-  }
-  .benefit-level { font-size: 0.8rem; color: var(--text-muted); }
-  .benefit-note { font-size: 0.78rem; color: var(--text-muted); margin-top: 0.8rem; padding-top: 0.8rem; border-top: 1px solid var(--border); }
+/* ============================================================
+   HERO
+   ============================================================ */
+.hero{
+  padding-top:calc(var(--header-h) + 64px);
+  padding-bottom:0;
+  background:
+    radial-gradient(120% 90% at 18% 0%, rgba(59,127,224,0.25), transparent 55%),
+    linear-gradient(180deg, #0B2E6B 0%, var(--blue-deep) 46%, var(--blue-700) 100%);
+  color:#fff;overflow:hidden;
+}
+.hero .container{position:relative;z-index:2;}
+.hero__inner{max-width:780px;padding-bottom:88px;}
+.hero .eyebrow--on-dark{margin-bottom:20px;}
+.hero h1{color:#fff;font-size:clamp(2.6rem,6vw,4.5rem);line-height:1.04;}
+.hero__motto{
+  font-family:var(--font-display);font-style:italic;font-weight:500;
+  color:var(--blue-300);font-size:clamp(1.3rem,2.4vw,1.7rem);margin-top:18px;
+}
+.hero__desc{color:rgba(255,255,255,0.82);font-size:1.08rem;max-width:56ch;margin-top:20px;}
+.hero__actions{display:flex;flex-wrap:wrap;gap:16px;margin-top:36px;}
 
-  /* HOW TO REGISTER */
-  .register-section { background: var(--dark); color: white; }
-  .register-section .section-title { color: white; }
-  .register-section .section-sub { color: rgba(255,255,255,0.6); }
-  .steps-grid {
-    display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    gap: 0; margin-top: 3rem;
-    position: relative;
-  }
-  .step-card {
-    padding: 2rem 1.5rem;
-    position: relative;
-    border-right: 1px solid rgba(255,255,255,0.08);
-  }
-  .step-card:last-child { border-right: none; }
-  .step-num {
-    font-family: 'Fraunces', serif;
-    font-size: 3rem; font-weight: 900;
-    color: rgba(255,255,255,0.08); line-height: 1;
-    margin-bottom: 1rem;
-  }
-  .step-icon {
-    font-size: 1.8rem; margin-bottom: 0.8rem; display: block;
-  }
-  .step-title {
-    font-weight: 700; font-size: 0.95rem; color: white;
-    margin-bottom: 0.5rem;
-  }
-  .step-desc { font-size: 0.85rem; color: rgba(255,255,255,0.55); line-height: 1.6; }
-  .step-ussd {
-    display: inline-block; margin-top: 0.8rem;
-    background: var(--green); color: white;
-    padding: 0.3rem 0.8rem; border-radius: 8px;
-    font-size: 0.85rem; font-weight: 700; font-family: monospace;
-  }
+.hero__stats{
+  position:relative;z-index:2;
+  display:grid;grid-template-columns:repeat(3,1fr);
+  border-top:1px solid var(--line-on-dark);
+}
+.hero__stat{padding:26px 24px;border-right:1px solid var(--line-on-dark);}
+.hero__stat:last-child{border-right:none;}
+.hero__stat strong{display:block;font-family:var(--font-display);font-size:1.15rem;color:#fff;font-weight:600;margin-bottom:4px;}
+.hero__stat span{font-size:0.86rem;color:rgba(255,255,255,0.7);}
 
-  /* FAQ */
-  .faq-section { background: var(--white); }
-  .faq-grid {
-    display: grid; grid-template-columns: 1fr 1fr;
-    gap: 1rem; margin-top: 3rem;
-  }
-  .faq-item {
-    border: 1px solid var(--border); border-radius: 16px;
-    overflow: hidden; transition: border-color 0.2s;
-  }
-  .faq-item:hover { border-color: var(--green); }
-  .faq-q {
-    padding: 1.2rem 1.5rem;
-    font-weight: 600; font-size: 0.92rem;
-    color: var(--dark); cursor: pointer;
-    display: flex; justify-content: space-between; align-items: center;
-    gap: 1rem; background: var(--white);
-    user-select: none;
-  }
-  .faq-q .icon {
-    width: 28px; height: 28px; border-radius: 50%;
-    background: var(--green-pale); color: var(--green);
-    display: flex; align-items: center; justify-content: center;
-    font-size: 1.2rem; font-weight: 300; flex-shrink: 0;
-    transition: transform 0.3s;
-  }
-  .faq-item.open .faq-q .icon { transform: rotate(45deg); background: var(--green); color: white; }
-  .faq-a {
-    padding: 0 1.5rem; max-height: 0; overflow: hidden;
-    transition: max-height 0.3s ease, padding 0.3s;
-    font-size: 0.88rem; line-height: 1.7; color: var(--text-muted);
-    background: var(--bg);
-  }
-  .faq-item.open .faq-a { max-height: 300px; padding: 1rem 1.5rem 1.2rem; }
+.hero__hills{position:absolute;left:0;right:0;bottom:0;width:100%;height:auto;z-index:1;opacity:0.9;}
 
-  /* HONEST SECTION */
-  .honest-section { background: #fff8e7; border-top: 1px solid #f0d98a; border-bottom: 1px solid #f0d98a; }
-  .honest-inner { max-width: 1200px; margin: 0 auto; }
-  .honest-header { display: flex; align-items: center; gap: 1rem; margin-bottom: 2rem; }
-  .honest-icon { font-size: 2rem; }
-  .honest-title {
-    font-family: 'Fraunces', serif;
-    font-size: 1.8rem; font-weight: 900; color: var(--dark);
-  }
-  .honest-sub { font-size: 0.9rem; color: var(--text-muted); }
-  .warnings-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; }
-  .warning-card {
-    background: white; border: 1px solid #f0d98a;
-    border-radius: 16px; padding: 1.5rem;
-  }
-  .warning-label {
-    display: flex; align-items: center; gap: 0.5rem;
-    font-weight: 700; font-size: 0.85rem; color: #a07010;
-    margin-bottom: 0.7rem;
-  }
-  .warning-text { font-size: 0.88rem; line-height: 1.6; color: var(--text); }
+@media (max-width:640px){
+  .hero__stats{grid-template-columns:1fr;}
+  .hero__stat{border-right:none;border-bottom:1px solid var(--line-on-dark);}
+  .hero__stat:last-child{border-bottom:none;}
+}
 
-  /* CONTACT */
-  .contact-section { background: var(--green); }
-  .contact-inner {
-    max-width: 1200px; margin: 0 auto;
-    display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center;
-  }
-  .contact-section .section-title { color: white; }
-  .contact-section .section-sub { color: rgba(255,255,255,0.7); }
-  .contacts-list { display: flex; flex-direction: column; gap: 1rem; margin-top: 2rem; }
-  .contact-item {
-    background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.2);
-    border-radius: 14px; padding: 1.2rem 1.5rem;
-    display: flex; align-items: center; gap: 1rem;
-  }
-  .contact-emoji { font-size: 1.5rem; }
-  .contact-label { font-size: 0.78rem; color: rgba(255,255,255,0.6); }
-  .contact-value { font-weight: 600; color: white; font-size: 0.95rem; }
-  .contact-form {
-    background: white; border-radius: 20px; padding: 2rem;
-  }
-  .form-title {
-    font-family: 'Fraunces', serif;
-    font-size: 1.2rem; font-weight: 700; color: var(--dark);
-    margin-bottom: 1.2rem;
-  }
-  .form-group { margin-bottom: 1rem; }
-  .form-label { font-size: 0.82rem; font-weight: 600; color: var(--text-muted); margin-bottom: 0.4rem; display: block; }
-  .form-input, .form-textarea {
-    width: 100%; padding: 0.75rem 1rem;
-    border: 1.5px solid var(--border); border-radius: 10px;
-    font-family: 'DM Sans', sans-serif; font-size: 0.95rem;
-    outline: none; transition: border-color 0.2s; color: var(--text);
-  }
-  .form-input:focus, .form-textarea:focus { border-color: var(--green); }
-  .form-textarea { resize: vertical; min-height: 100px; }
-  .form-btn {
-    width: 100%; padding: 0.85rem;
-    background: var(--green); color: white;
-    border: none; border-radius: 10px;
-    font-family: 'DM Sans', sans-serif;
-    font-size: 1rem; font-weight: 600;
-    cursor: pointer; transition: background 0.2s;
-  }
-  .form-btn:hover { background: var(--green-light); }
+/* ============================================================
+   ABOUT
+   ============================================================ */
+.about .container{display:grid;grid-template-columns:1.1fr 0.9fr;gap:64px;align-items:start;}
+.about__cards{display:flex;flex-direction:column;gap:18px;}
+.value-card{
+  background:var(--sky-card);border:1px solid var(--line);border-radius:var(--radius-md);
+  padding:26px 26px;box-shadow:var(--shadow-sm);
+}
+.value-card__label{display:flex;align-items:center;gap:10px;font-weight:700;font-size:0.82rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--blue-700);margin-bottom:10px;}
+.value-card__label svg{width:18px;height:18px;color:var(--blue-600);}
+.value-card p{font-size:0.98rem;}
 
-  /* FOOTER */
-  footer {
-    background: var(--dark); color: rgba(255,255,255,0.5);
-    padding: 2rem 5%;
-    display: flex; justify-content: space-between; align-items: center;
-    font-size: 0.82rem; flex-wrap: wrap; gap: 1rem;
-  }
-  footer .logo {
-    font-family: 'Fraunces', serif;
-    font-size: 1.2rem; font-weight: 900;
-    color: white;
-  }
-  footer .logo span { color: var(--gold); }
-  .footer-links { display: flex; gap: 1.5rem; }
-  .footer-links a { color: rgba(255,255,255,0.4); text-decoration: none; transition: color 0.2s; }
-  .footer-links a:hover { color: white; }
-  .disclaimer {
-    max-width: 1200px; margin: 0 auto;
-    padding: 1rem 5%;
-    background: var(--dark);
-    border-top: 1px solid rgba(255,255,255,0.05);
-    font-size: 0.75rem; color: rgba(255,255,255,0.3);
-    text-align: center; line-height: 1.6;
-  }
+@media (max-width:900px){
+  .about .container{grid-template-columns:1fr;gap:36px;}
+}
 
-  /* MOBILE */
-  @media (max-width: 900px) {
-    .hero-inner { grid-template-columns: 1fr; gap: 2rem; }
-    .funds-grid { grid-template-columns: 1fr; }
-    .faq-grid { grid-template-columns: 1fr; }
-    .contact-inner { grid-template-columns: 1fr; }
-    .steps-grid { grid-template-columns: 1fr 1fr; }
-    .nav-links { display: none; }
-    .hero-stats { gap: 1.5rem; }
-  }
-  @media (max-width: 600px) {
-    .steps-grid { grid-template-columns: 1fr; }
-    .hero-stats { flex-wrap: wrap; }
-    footer { flex-direction: column; text-align: center; }
-  }
+/* ============================================================
+   PATHWAY (signature terraces section)
+   ============================================================ */
+.pathway{background:linear-gradient(180deg, var(--sky) 0%, #E8EFFA 100%);}
+.terraces{margin-top:44px;}
+.terraces__list{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:22px;align-items:start;
+}
+.terrace{ margin-top:calc((3 - var(--i)) * 22px); }
+.terrace__marker{
+  width:40px;height:40px;border-radius:50%;background:var(--tc);color:#fff;
+  display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-weight:700;
+  box-shadow:var(--shadow-sm);margin-bottom:14px;
+}
+.terrace__card{
+  background:var(--sky-card);border:1px solid var(--line);border-radius:var(--radius-md);
+  padding:24px 22px 26px;box-shadow:var(--shadow-sm);border-top:4px solid var(--tc);height:100%;
+  transition:transform .25s ease, box-shadow .25s ease;
+}
+.terrace__card:hover{transform:translateY(-6px);box-shadow:var(--shadow-md);}
+.terrace__stage{font-size:0.76rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--blue-700);margin-bottom:8px;}
+.terrace__name{font-size:1.2rem;margin-bottom:4px;}
+.terrace__age{font-size:0.84rem;color:var(--ink-soft);font-weight:600;margin-bottom:12px;}
+.terrace__desc{font-size:0.93rem;}
+
+@media (max-width:860px){
+  .terraces__list{grid-template-columns:1fr;gap:16px;}
+  .terrace{margin-top:0 !important;}
+}
+
+/* ============================================================
+   FEATURES (why families choose us)
+   ============================================================ */
+.features{background:var(--sky-card);}
+.features__grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--radius-lg);overflow:hidden;}
+.feature{background:var(--sky-card);padding:34px 30px;}
+.feature__icon{width:44px;height:44px;border-radius:11px;background:rgba(11,61,145,0.08);display:flex;align-items:center;justify-content:center;margin-bottom:18px;}
+.feature__icon svg{width:22px;height:22px;color:var(--blue-deep);}
+.feature h3{font-size:1.08rem;margin-bottom:8px;}
+.feature p{font-size:0.92rem;}
+
+@media (max-width:900px){.features__grid{grid-template-columns:1fr 1fr;}}
+@media (max-width:600px){.features__grid{grid-template-columns:1fr;}}
+
+/* ============================================================
+   SCHOOL LIFE
+   ============================================================ */
+.life__grid{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;}
+.life-tile{
+  background:var(--blue-deep);border-radius:var(--radius-md);padding:26px 18px;text-align:center;
+  color:#fff;transition:transform .22s ease, background .22s ease;
+}
+.life-tile:nth-child(2){background:var(--blue-600);}
+.life-tile:nth-child(3){background:var(--blue-700);}
+.life-tile:nth-child(4){background:var(--blue-mid);}
+.life-tile:nth-child(5){background:var(--blue-400);}
+.life-tile:hover{transform:translateY(-6px);}
+.life-tile__icon{width:40px;height:40px;margin:0 auto 14px;background:rgba(255,255,255,0.14);border-radius:50%;display:flex;align-items:center;justify-content:center;}
+.life-tile__icon svg{width:20px;height:20px;color:#fff;}
+.life-tile h3{color:#fff;font-size:0.98rem;margin-bottom:6px;}
+.life-tile p{color:rgba(255,255,255,0.78);font-size:0.82rem;}
+
+@media (max-width:900px){.life__grid{grid-template-columns:repeat(3,1fr);}}
+@media (max-width:560px){.life__grid{grid-template-columns:1fr 1fr;}}
+
+/* ============================================================
+   TESTIMONIALS
+   ============================================================ */
+.testimonials{background:var(--blue-deep);color:#fff;}
+.testimonials .section-head h2{color:#fff;}
+.testimonials .lead{color:rgba(255,255,255,0.75);}
+.t-carousel{position:relative;max-width:760px;margin:44px auto 0;}
+.t-track{position:relative;min-height:220px;}
+.t-slide{
+  position:absolute;inset:0;opacity:0;pointer-events:none;transition:opacity .5s ease;
+  display:flex;flex-direction:column;align-items:center;text-align:center;
+}
+.t-slide.is-active{opacity:1;pointer-events:auto;position:relative;}
+.t-slide svg{width:34px;height:34px;color:var(--blue-300);margin-bottom:18px;}
+.t-slide p{font-family:var(--font-display);font-style:italic;font-size:clamp(1.1rem,2vw,1.45rem);color:#fff;line-height:1.5;max-width:56ch;}
+.t-slide__by{margin-top:22px;font-size:0.88rem;color:var(--blue-300);font-weight:600;}
+.t-controls{display:flex;align-items:center;justify-content:center;gap:22px;margin-top:36px;}
+.t-arrow{width:42px;height:42px;border-radius:50%;border:1.5px solid var(--line-on-dark);background:transparent;color:#fff;display:flex;align-items:center;justify-content:center;transition:background .2s ease, transform .2s ease;}
+.t-arrow:hover{background:rgba(255,255,255,0.1);transform:translateY(-1px);}
+.t-arrow svg{width:18px;height:18px;}
+.t-dots{display:flex;gap:9px;}
+.t-dot{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,0.3);border:none;padding:0;transition:background .2s ease, transform .2s ease;}
+.t-dot.is-active{background:var(--blue-400);transform:scale(1.25);}
+
+/* ============================================================
+   ADMISSIONS
+   ============================================================ */
+.admissions .container{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start;}
+.steps{display:flex;flex-direction:column;gap:0;}
+.step{display:flex;gap:20px;padding:22px 0;border-bottom:1px solid var(--line);}
+.step:last-child{border-bottom:none;}
+.step__num{
+  width:38px;height:38px;border-radius:50%;background:var(--blue-deep);color:var(--blue-300);
+  display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-weight:700;flex-shrink:0;
+}
+.step h3{font-size:1.02rem;margin-bottom:5px;}
+.step p{font-size:0.92rem;}
+.admissions__cta{margin-top:28px;}
+
+.faq{display:flex;flex-direction:column;gap:12px;}
+.faq-item{background:var(--sky-card);border:1px solid var(--line);border-radius:var(--radius-md);overflow:hidden;}
+.faq-q{
+  width:100%;display:flex;align-items:center;justify-content:space-between;gap:16px;
+  background:none;border:none;padding:18px 20px;text-align:left;font-weight:600;color:var(--ink);font-size:0.98rem;
+}
+.faq-q svg{width:18px;height:18px;color:var(--blue-600);flex-shrink:0;transition:transform .25s ease;}
+.faq-item.is-open .faq-q svg{transform:rotate(180deg);}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease;}
+.faq-a p{padding:0 20px 18px;font-size:0.92rem;}
+
+@media (max-width:900px){.admissions .container{grid-template-columns:1fr;gap:40px;}}
+
+/* ============================================================
+   CONTACT
+   ============================================================ */
+.contact{background:var(--sky-card);}
+.contact .container{display:grid;grid-template-columns:0.95fr 1.05fr;gap:56px;}
+.contact__info{display:flex;flex-direction:column;gap:26px;}
+.info-row{display:flex;gap:16px;align-items:flex-start;}
+.info-row__icon{width:42px;height:42px;border-radius:10px;background:rgba(11,61,145,0.08);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.info-row__icon svg{width:20px;height:20px;color:var(--blue-deep);}
+.info-row h3{font-size:0.98rem;margin-bottom:4px;}
+.info-row p{font-size:0.92rem;}
+.info-row a:hover{color:var(--blue-600);}
+.map-link{display:inline-flex;align-items:center;gap:6px;margin-top:6px;font-weight:600;font-size:0.88rem;color:var(--blue-700);}
+.map-link svg{width:14px;height:14px;}
+
+.social-row{display:flex;gap:10px;margin-top:6px;}
+.social-btn{width:38px;height:38px;border-radius:50%;background:var(--blue-deep);color:#fff;display:flex;align-items:center;justify-content:center;transition:transform .2s ease;}
+.social-btn:hover{transform:translateY(-2px);}
+.social-btn svg{width:17px;height:17px;}
+
+.form-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius-lg);padding:34px;box-shadow:var(--shadow-md);}
+.form-row{margin-bottom:18px;}
+.form-row label{display:block;font-size:0.86rem;font-weight:600;color:var(--ink);margin-bottom:7px;}
+.form-row input,.form-row select,.form-row textarea{
+  width:100%;padding:13px 14px;border:1.5px solid var(--line);border-radius:var(--radius-sm);
+  font-family:var(--font-body);font-size:0.96rem;color:var(--ink);background:var(--sky);
+  transition:border-color .2s ease;
+}
+.form-row input:focus,.form-row select:focus,.form-row textarea:focus{border-color:var(--blue-mid);outline:none;}
+.form-row textarea{resize:vertical;min-height:96px;}
+.form-two{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.form-note{font-size:0.82rem;color:var(--ink-soft);margin-top:14px;text-align:center;}
+.form-status{font-size:0.86rem;font-weight:600;margin-top:12px;text-align:center;min-height:1.2em;}
+.form-status.ok{color:var(--blue-700);}
+
+@media (max-width:900px){
+  .contact .container{grid-template-columns:1fr;gap:40px;}
+  .form-two{grid-template-columns:1fr;}
+}
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+.site-footer{background:#0B2E6B;color:rgba(255,255,255,0.7);padding:56px 0 26px;}
+.footer-top{display:grid;grid-template-columns:1.3fr 0.7fr 0.9fr;gap:40px;padding-bottom:40px;border-bottom:1px solid var(--line-on-dark);}
+.footer-brand{display:flex;align-items:center;gap:12px;margin-bottom:14px;}
+.footer-brand .brand__mark{background:var(--blue-300);color:var(--blue-deep);}
+.footer-brand span{font-family:var(--font-display);font-weight:600;color:#fff;font-size:1.05rem;}
+.footer-motto{font-family:var(--font-display);font-style:italic;color:var(--blue-300);margin-bottom:16px;}
+.footer-col h4{color:#fff;font-size:0.86rem;letter-spacing:0.08em;text-transform:uppercase;margin-bottom:16px;font-weight:700;}
+.footer-col ul{display:flex;flex-direction:column;gap:11px;}
+.footer-col a{font-size:0.92rem;}
+.footer-col a:hover{color:#fff;}
+.footer-bottom{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;padding-top:24px;font-size:0.82rem;}
+
+@media (max-width:760px){.footer-top{grid-template-columns:1fr;gap:30px;}.footer-bottom{flex-direction:column;text-align:center;}}
+
+/* ============================================================
+   FLOATING WHATSAPP + BACK TO TOP
+   ============================================================ */
+.float-actions{position:fixed;right:22px;bottom:22px;z-index:90;display:flex;flex-direction:column;gap:12px;align-items:flex-end;}
+.fab{width:54px;height:54px;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow-lg);transition:transform .2s ease, opacity .2s ease;}
+.fab:hover{transform:translateY(-3px) scale(1.04);}
+.fab-whatsapp{background:var(--blue-600);color:#fff;}
+.fab-whatsapp svg{width:26px;height:26px;}
+.fab-top{background:var(--sky-card);color:var(--blue-deep);border:1px solid var(--line);width:44px;height:44px;opacity:0;pointer-events:none;transform:translateY(8px);}
+.fab-top.is-visible{opacity:1;pointer-events:auto;transform:translateY(0);}
+.fab-top svg{width:18px;height:18px;}
 </style>
 </head>
 <body>
 
-<!-- NAV -->
-<nav>
-  <div class="nav-logo">Afya<span>Check</span></div>
-  <ul class="nav-links">
-    <li><a href="#funds">SHA Explained</a></li>
-    <li><a href="#benefits">Benefits</a></li>
-    <li><a href="#register">How to Register</a></li>
-    <li><a href="#faq">FAQ</a></li>
-    <li><a href="#contact">Contact SHA</a></li>
-  </ul>
-  <a href="#calculator" class="nav-cta">Calculate My Contribution</a>
-</nav>
-
-<!-- HERO -->
-<section class="hero">
-  <div class="hero-bg"></div>
-  <div class="hero-grid"></div>
-  <div class="hero-inner">
-    <div class="hero-content">
-      <div class="hero-badge">
-        <div class="badge-dot"></div>
-        SHA / SHIF Plain English Guide — Kenya
+<!-- ============================================================
+     HEADER
+     ============================================================ -->
+<header class="site-header" id="siteHeader">
+  <div class="container">
+    <a href="#top" class="brand">
+      <span class="brand__mark">A</span>
+      <span class="brand__text">Alimo Nyamira Academy<small>Better Your Best</small></span>
+    </a>
+    <nav class="nav">
+      <ul class="nav__links" id="navLinks">
+        <li><a href="#top">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#pathway">CBC Journey</a></li>
+        <li><a href="#school-life">School Life</a></li>
+        <li><a href="#admissions">Admissions</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <div class="nav__cta">
+        <a href="#contact" class="btn btn-outline-dark">Book a Visit</a>
+        <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="navLinks">
+          <svg id="navIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        </button>
       </div>
-      <h1>Understand Your<br><em>SHA Cover.</em><br>No Jargon.</h1>
-      <p class="hero-sub">
-        SHA replaced NHIF in October 2024. Millions of Kenyans are registered
-        but confused. AfyaCheck explains what SHA covers, how much you pay,
-        and what to do when things go wrong — honestly.
-      </p>
-      <div class="hero-actions">
-        <a href="#calculator" class="btn-primary">
-          ⚡ Calculate My Contribution
+    </nav>
+  </div>
+</header>
+
+<!-- ============================================================
+     HERO
+     ============================================================ -->
+<section class="hero" id="top">
+  <div class="container">
+    <div class="hero__inner">
+      <p class="eyebrow eyebrow--on-dark reveal">Bonyamatuta Cha &middot; West Mugirango &middot; Nyamira County</p>
+      <h1 class="reveal">Alimo Nyamira<br>Academy</h1>
+      <p class="hero__motto reveal">&ldquo;Better Your Best.&rdquo;</p>
+      <p class="hero__desc reveal">A CBC day school in the heart of Nyamira's tea highlands, where every learner — from their first day in Pre-Primary to their last in Junior School — is guided, gently and firmly, to grow past their own best.</p>
+      <div class="hero__actions reveal">
+        <a href="#contact" class="btn btn-primary">
+          Book a Visit
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
         </a>
-        <a href="#benefits" class="btn-secondary">Explore Benefits</a>
-      </div>
-      <div class="hero-stats">
-        <div class="stat-item">
-          <div class="stat-num">19M+</div>
-          <div class="stat-label">Kenyans registered</div>
-        </div>
-        <div class="stat-item">
-          <div class="stat-num">8,000+</div>
-          <div class="stat-label">SHA hospitals</div>
-        </div>
-        <div class="stat-item">
-          <div class="stat-num">3</div>
-          <div class="stat-label">Funds to know</div>
-        </div>
-      </div>
-    </div>
-
-    <!-- MINI CALCULATOR IN HERO -->
-    <div class="hero-card" id="calculator">
-      <div class="hero-card-title">
-        🧮 SHIF Contribution Calculator
-      </div>
-      <div class="calc-label">Employment Type</div>
-      <select class="calc-select" id="empType">
-        <option value="employed">Formally Employed (Salaried)</option>
-        <option value="self">Self-Employed / Informal Sector</option>
-        <option value="unemployed">Unemployed / Student</option>
-      </select>
-      <div id="salaryRow">
-        <div class="calc-label">Gross Monthly Salary (KSh)</div>
-        <input type="number" class="calc-input" id="salaryInput" placeholder="e.g. 45000" />
-      </div>
-      <button class="calc-btn" onclick="calculate()">Calculate My Contribution</button>
-      <div class="calc-result" id="calcResult">
-        <div class="result-row">
-          <span>Monthly SHIF contribution</span>
-          <span class="result-amount" id="monthly">—</span>
-        </div>
-        <div class="result-row">
-          <span>Employer contributes</span>
-          <span class="result-amount" id="employer">—</span>
-        </div>
-        <div class="result-row">
-          <span>Total to SHA per month</span>
-          <span class="result-amount" id="total">—</span>
-        </div>
-        <div class="result-row">
-          <span>Annual contribution</span>
-          <span class="result-amount" id="annual">—</span>
-        </div>
-        <div class="result-row">
-          <span>Dependents covered</span>
-          <span class="result-amount" id="dependents">Spouse + up to 5 children</span>
-        </div>
+        <a href="#" id="heroWhatsapp" class="btn btn-outline">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.36 7.56L3 21l2.05-5.51A8.5 8.5 0 1 1 21 11.5Z"/><path d="M8.5 10.5c.5 2.5 2.5 4.5 5 5"/></svg>
+          Chat on WhatsApp
+        </a>
       </div>
     </div>
   </div>
+  <div class="hero__stats">
+    <div class="hero__stat"><strong>PP1 &rarr; Grade 9</strong><span>Full CBC pathway, one campus</span></div>
+    <div class="hero__stat"><strong>Mixed Day School</strong><span>Home every evening, from 4:45&nbsp;PM</span></div>
+    <div class="hero__stat"><strong>West Mugirango</strong><span>Rooted in the Nyamira community</span></div>
+  </div>
+  <svg class="hero__hills" viewBox="0 0 1440 140" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0,90 C240,40 420,120 700,70 C960,25 1200,110 1440,60 L1440,140 L0,140 Z" fill="#E8EFFA" opacity="0.35"/>
+    <path d="M0,110 C260,70 480,140 760,95 C1020,55 1240,125 1440,90 L1440,140 L0,140 Z" fill="#E8EFFA" opacity="0.6"/>
+    <path d="M0,130 C300,105 540,140 800,118 C1060,96 1260,138 1440,120 L1440,140 L0,140 Z" fill="#F5F9FF"/>
+  </svg>
 </section>
 
-<!-- TRUST BAR -->
-<div class="trust-bar">
-  <div class="trust-item">
-    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
-    Based on official SHA tariffs
-  </div>
-  <div class="trust-item">
-    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
-    Updated October 2024 onwards
-  </div>
-  <div class="trust-item">
-    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
-    Honest about SHA limitations
-  </div>
-  <div class="trust-item">
-    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
-    Not affiliated with the government
-  </div>
-</div>
-
-<!-- THREE FUNDS -->
-<section class="funds-section" id="funds">
-  <div class="section-inner">
-    <div class="section-tag">SHA Explained</div>
-    <h2 class="section-title">SHA has 3 funds.<br>Here's what each does.</h2>
-    <p class="section-sub">Most Kenyans think SHA is one thing. It's actually three separate funds that work together. Knowing which fund covers what saves you confusion at the hospital.</p>
-
-    <div class="funds-grid">
-      <!-- PHF -->
-      <div class="fund-card phf">
-        <div class="fund-icon">🏥</div>
-        <div class="fund-name">Primary Healthcare Fund</div>
-        <div class="fund-abbr">PHF</div>
-        <div class="fund-desc">Covers your everyday health needs at local clinics and dispensaries. This is 100% paid by the government — you don't contribute to this fund at all.</div>
-        <div class="fund-detail">Doctor visits, basic tests, common illnesses</div>
-        <div class="fund-detail">Diabetes, hypertension management at low levels</div>
-        <div class="fund-detail">Maternal care at dispensaries and health centres</div>
-        <div class="fund-detail">Level 2 & 3 facilities only</div>
-        <div class="fund-badge">FREE — Government Funded</div>
-      </div>
-
-      <!-- SHIF -->
-      <div class="fund-card shif">
-        <div class="fund-icon">💊</div>
-        <div class="fund-name">Social Health Insurance Fund</div>
-        <div class="fund-abbr">SHIF</div>
-        <div class="fund-desc">Funded by your monthly 2.75% contribution. Covers more serious conditions, specialists, surgeries, and inpatient care at higher-level hospitals.</div>
-        <div class="fund-detail">Inpatient & outpatient at Level 4–6 hospitals</div>
-        <div class="fund-detail">Surgeries including transplants</div>
-        <div class="fund-detail">Maternity including C-sections</div>
-        <div class="fund-detail">Dental, optical, mental health</div>
-        <div class="fund-badge">2.75% of Gross Salary / Min KSh 300</div>
-      </div>
-
-      <!-- ECCIF -->
-      <div class="fund-card eccif">
-        <div class="fund-icon">🚨</div>
-        <div class="fund-name">Emergency, Chronic & Critical Illness Fund</div>
-        <div class="fund-abbr">ECCIF</div>
-        <div class="fund-desc">Activated for life-threatening emergencies and expensive chronic conditions like cancer and dialysis. Kicks in when SHIF limits are reached.</div>
-        <div class="fund-detail">Emergencies — cardiac arrest, major trauma, stroke</div>
-        <div class="fund-detail">Cancer treatment up to KSh 400,000/year</div>
-        <div class="fund-detail">Dialysis and kidney transplants</div>
-        <div class="fund-detail">Ambulance — KSh 4,500 within 25km</div>
-        <div class="fund-badge">Government Funded — Activated Automatically</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- BENEFITS EXPLORER -->
-<section class="benefits-section" id="benefits">
-  <div class="section-inner">
-    <div class="section-tag">Benefits Explorer</div>
-    <h2 class="section-title">What does SHA actually pay?</h2>
-    <p class="section-sub">Real figures from the official SHA tariffs. Search for any condition or service to see how much SHA covers and which fund pays.</p>
-
-    <div class="search-bar">
-      <input type="text" class="search-input" id="benefitSearch" placeholder="Search: cancer, maternity, dialysis, dental..." oninput="filterBenefits()" />
-      <button class="search-btn" onclick="filterBenefits()">Search</button>
-    </div>
-
-    <div class="benefits-grid" id="benefitsGrid">
-      <!-- cards injected by JS -->
-    </div>
-  </div>
-</section>
-
-<!-- HONEST SECTION -->
-<section class="honest-section">
-  <div class="honest-inner">
-    <div class="section-tag" style="background:#fff3cd;color:#a07010;">⚠️ What SHA Won't Tell You</div>
-    <h2 class="section-title">The honest truth about SHA right now</h2>
-    <p class="section-sub" style="margin-bottom:2rem;">SHA was launched in October 2024 with big promises. The reality on the ground is more complicated. You deserve to know both sides.</p>
-    <div class="warnings-grid">
-      <div class="warning-card">
-        <div class="warning-label">⚠️ Hospital Rejections Happen</div>
-        <div class="warning-text">Some hospitals have been delaying or rejecting SHA claims due to unpaid bills from the government. If turned away, ask for the hospital's SHA rejection form and escalate to SHA directly at complaints@sha.go.ke</div>
-      </div>
-      <div class="warning-card">
-        <div class="warning-label">⚠️ Not All Hospitals Accept SHA</div>
-        <div class="warning-text">Some private hospitals suspended SHA services over delayed payments. Always confirm SHA acceptance before visiting a private facility. Public hospitals are more reliable for SHA coverage.</div>
-      </div>
-      <div class="warning-card">
-        <div class="warning-label">⚠️ Dependents Are NOT Auto-Added</div>
-        <div class="warning-text">Registering for SHA does not automatically cover your family. You must manually add each dependent — spouse needs a marriage certificate, children need birth certificates.</div>
-      </div>
-      <div class="warning-card">
-        <div class="warning-label">⚠️ Means Test Can Surprise You</div>
-        <div class="warning-text">If you're self-employed, the means test may give you a higher premium than KSh 300 if you over-estimate your income. Answer based on your actual household income, not aspirational figures.</div>
-      </div>
-      <div class="warning-card">
-        <div class="warning-label">⚠️ NHIF Did NOT Carry Over</div>
-        <div class="warning-text">Many Kenyans think their NHIF registration automatically converted to SHA. It did not. You must register fresh at sha.go.ke or dial *147# — your old NHIF number is no longer valid.</div>
-      </div>
-      <div class="warning-card">
-        <div class="warning-label">⚠️ Capitation Limits Are Low</div>
-        <div class="warning-text">At some Level 3–4 hospitals, SHA capitation is KSh 2,500 per visit while consultation fees alone average KSh 2,000. You may still need to top up for medication and further tests.</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- HOW TO REGISTER -->
-<section class="register-section" id="register">
-  <div class="section-inner">
-    <div class="section-tag" style="background:rgba(255,255,255,0.1);color:rgba(255,255,255,0.8);">How to Register</div>
-    <h2 class="section-title">Register for SHA in 6 steps</h2>
-    <p class="section-sub">Whether online, via USSD, or in person at a Huduma Centre. Here's the honest step-by-step with the errors people actually encounter.</p>
-
-    <div class="steps-grid">
-      <div class="step-card">
-        <div class="step-num">01</div>
-        <span class="step-icon">📱</span>
-        <div class="step-title">Choose Your Method</div>
-        <div class="step-desc">Online at afyayangu.go.ke, via USSD, or visit a Huduma Centre. Use Chrome or Firefox for the website — avoid Internet Explorer.</div>
-        <div class="step-ussd">*147#</div>
-      </div>
-      <div class="step-card">
-        <div class="step-num">02</div>
-        <span class="step-icon">🪪</span>
-        <div class="step-title">Enter ID & Phone</div>
-        <div class="step-desc">Enter your National ID number and phone number. You'll receive an OTP. You have 5 minutes to use it — don't close the page while waiting.</div>
-      </div>
-      <div class="step-card">
-        <div class="step-num">03</div>
-        <span class="step-icon">✍️</span>
-        <div class="step-title">Create Digital Signature & PIN</div>
-        <div class="step-desc">Set a 4-digit PIN you'll remember. This is used every time you access your SHA account. Avoid obvious PINs like 1234.</div>
-      </div>
-      <div class="step-card">
-        <div class="step-num">04</div>
-        <span class="step-icon">📋</span>
-        <div class="step-title">Fill Personal Details</div>
-        <div class="step-desc">Select employment status carefully — formally employed, self-employed, unemployed, student, or retired. This determines your contribution amount.</div>
-      </div>
-      <div class="step-card">
-        <div class="step-num">05</div>
-        <span class="step-icon">👨‍👩‍👧</span>
-        <div class="step-title">Add Dependents</div>
-        <div class="step-desc">Spouse needs a marriage certificate. Children under 18 need birth certificates. Over 18 must register separately first, then be linked to your account.</div>
-      </div>
-      <div class="step-card">
-        <div class="step-num">06</div>
-        <span class="step-icon">💚</span>
-        <div class="step-title">Pay via M-Pesa</div>
-        <div class="step-desc">Click "Pay" on your dashboard and enter your M-Pesa number. Self-employed members must complete the means test first before a premium is set.</div>
-      </div>
-    </div>
-
-    <div style="margin-top:2rem;padding:1.5rem;background:rgba(255,255,255,0.06);border-radius:16px;border:1px solid rgba(255,255,255,0.1);">
-      <strong style="color:white;">🔧 Common Registration Errors & Fixes</strong>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1rem;">
-        <div style="font-size:0.85rem;color:rgba(255,255,255,0.55);">
-          <strong style="color:rgba(255,255,255,0.8);">OTP not received?</strong><br>
-          Wait 2 minutes before requesting a new one. Do not close the page.
-        </div>
-        <div style="font-size:0.85rem;color:rgba(255,255,255,0.55);">
-          <strong style="color:rgba(255,255,255,0.8);">ID not found in system?</strong><br>
-          Newly issued IDs may not be in the SHA/IPRS database yet. Visit a Huduma Centre.
-        </div>
-        <div style="font-size:0.85rem;color:rgba(255,255,255,0.55);">
-          <strong style="color:rgba(255,255,255,0.8);">Premium too high?</strong><br>
-          Re-take the means test with accurate household income — not overestimated figures.
-        </div>
-        <div style="font-size:0.85rem;color:rgba(255,255,255,0.55);">
-          <strong style="color:rgba(255,255,255,0.8);">Portal not loading?</strong><br>
-          Use Chrome or Firefox. Clear cache. Try afyayangu.go.ke on a different network.
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- FAQ -->
-<section class="faq-section" id="faq">
-  <div class="section-inner">
-    <div class="section-tag">Frequently Asked Questions</div>
-    <h2 class="section-title">Questions Kenyans are<br>actually asking</h2>
-    <p class="section-sub">Real questions, honest answers. No government PR language.</p>
-
-    <div class="faq-grid" id="faqGrid">
-      <!-- injected by JS -->
-    </div>
-  </div>
-</section>
-
-<!-- CONTACT -->
-<section class="contact-section" id="contact">
-  <div class="contact-inner">
+<!-- ============================================================
+     ABOUT
+     ============================================================ -->
+<section id="about">
+  <div class="container">
     <div>
-      <div class="section-tag" style="background:rgba(255,255,255,0.15);color:white;">Contact SHA</div>
-      <h2 class="section-title">Official SHA contacts</h2>
-      <p class="section-sub">When you have a problem, use these official channels — not unofficial WhatsApp numbers or pages.</p>
-
-      <div class="contacts-list">
-        <div class="contact-item">
-          <div class="contact-emoji">📞</div>
-          <div>
-            <div class="contact-label">Toll-free number</div>
-            <div class="contact-value">0800 720 601</div>
-          </div>
-        </div>
-        <div class="contact-item">
-          <div class="contact-emoji">📱</div>
-          <div>
-            <div class="contact-label">USSD / SMS</div>
-            <div class="contact-value">*147# or SMS to 147</div>
-          </div>
-        </div>
-        <div class="contact-item">
-          <div class="contact-emoji">📧</div>
-          <div>
-            <div class="contact-label">General queries</div>
-            <div class="contact-value">info@sha.go.ke</div>
-          </div>
-        </div>
-        <div class="contact-item">
-          <div class="contact-emoji">⚠️</div>
-          <div>
-            <div class="contact-label">File a complaint</div>
-            <div class="contact-value">complaints@sha.go.ke</div>
-          </div>
-        </div>
-        <div class="contact-item">
-          <div class="contact-emoji">🔍</div>
-          <div>
-            <div class="contact-label">Report SHA fraud</div>
-            <div class="contact-value">fraud@sha.go.ke</div>
-          </div>
-        </div>
-      </div>
+      <p class="eyebrow reveal">Welcome</p>
+      <h2 class="reveal">A school built into the hillside it serves</h2>
     </div>
-
-    <div class="contact-form">
-      <div class="form-title">Ask AfyaCheck a question</div>
-      <div class="form-group">
-        <label class="form-label">Your Name</label>
-        <input type="text" class="form-input" placeholder="e.g. John Kamau" />
+  </div>
+  <div class="container about" style="margin-top:8px;">
+    <div class="reveal">
+      <p class="lead" style="margin-bottom:22px;">Alimo Nyamira Academy is a mixed day school in Bonyamatuta Cha — small enough that no learner passes through as a stranger, and ambitious enough to carry them all the way from Pre-Primary to Junior School under Kenya's Competency-Based Curriculum.</p>
+      <p class="lead" style="margin-bottom:22px;">We sit in tea-growing country, where families understand what it means to tend something patiently, in stages, until it's ready. That is how we approach a child's education: not a single push toward an exam, but a steady terracing of skills, character, and confidence, year on year.</p>
+      <p class="lead">Our motto, <em>Better Your Best</em>, is not a slogan on a wall. It's the question we ask every learner at the end of every term: not "did you win," but "did you grow."</p>
+    </div>
+    <div class="about__cards">
+      <div class="value-card">
+        <div class="value-card__label">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 2 7l10 5 10-5-10-5Z"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+          Our Mission
+        </div>
+        <p>To nurture every learner who walks through our gates into a disciplined, curious, and capable young person — academically grounded in the CBC, rooted in strong values, and always reaching to better their own best.</p>
       </div>
-      <div class="form-group">
-        <label class="form-label">Phone / Email</label>
-        <input type="text" class="form-input" placeholder="0712 345 678 or email@example.com" />
+      <div class="value-card">
+        <div class="value-card__label">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/></svg>
+          Our Vision
+        </div>
+        <p>A community day school in Nyamira known for turning ordinary mornings into extraordinary learners — one terrace, one grade, one better-than-before at a time.</p>
       </div>
-      <div class="form-group">
-        <label class="form-label">Your SHA Question</label>
-        <textarea class="form-textarea" placeholder="e.g. Does SHA cover my mother's dialysis? She's a dependent on my account..."></textarea>
-      </div>
-      <button class="form-btn" onclick="submitForm()">Send Question →</button>
     </div>
   </div>
 </section>
 
-<!-- FOOTER -->
-<footer>
-  <div class="logo">Afya<span>Check</span></div>
-  <div>Not affiliated with SHA or the Kenyan government. Information based on official SHA tariffs and public records.</div>
-  <div class="footer-links">
-    <a href="#funds">SHA Explained</a>
-    <a href="#benefits">Benefits</a>
-    <a href="#faq">FAQ</a>
+<!-- ============================================================
+     CBC PATHWAY — SIGNATURE SECTION
+     ============================================================ -->
+<section class="pathway" id="pathway">
+  <div class="container">
+    <div class="section-head center reveal" style="margin-left:auto;margin-right:auto;">
+      <p class="eyebrow" style="justify-content:center;">The Learning Journey</p>
+      <h2>Four terraces, one hillside</h2>
+      <p class="lead" style="margin:14px auto 0;">Like the tea gardens around us, learning here is cut into stages — each one built on the ground the last one prepared.</p>
+    </div>
+
+    <div class="terraces">
+      <ol class="terraces__list">
+         <li class="terrace reveal" style="--i:0; --tc:#A8CCF5;">
+           <span class="terrace__marker">1</span>
+           <div class="terrace__card">
+             <p class="terrace__stage">Pre-Primary &middot; PP1&ndash;PP2</p>
+             <h3 class="terrace__name">First Roots</h3>
+             <p class="terrace__age">Ages 4&ndash;5</p>
+             <p class="terrace__desc">Play-based learning that builds oral language, number sense, and the fine-motor confidence every later grade depends on.</p>
+           </div>
+         </li>
+         <li class="terrace reveal" style="--i:1; --tc:#6BA4E8;">
+           <span class="terrace__marker">2</span>
+           <div class="terrace__card">
+             <p class="terrace__stage">Lower Primary &middot; Grade 1&ndash;3</p>
+             <h3 class="terrace__name">Early Growth</h3>
+             <p class="terrace__age">Ages 6&ndash;8</p>
+             <p class="terrace__desc">Literacy and numeracy take root, alongside the first competency-based projects in environmental and creative activities.</p>
+           </div>
+         </li>
+         <li class="terrace reveal" style="--i:2; --tc:#3B7FE0;">
+           <span class="terrace__marker">3</span>
+           <div class="terrace__card">
+             <p class="terrace__stage">Upper Primary &middot; Grade 4&ndash;6</p>
+             <h3 class="terrace__name">Widening Leaf</h3>
+             <p class="terrace__age">Ages 9&ndash;11</p>
+             <p class="terrace__desc">Subjects branch out — science, agriculture, social studies — and learners begin carrying real responsibility for their own work.</p>
+           </div>
+         </li>
+         <li class="terrace reveal" style="--i:3; --tc:#0B3D91;">
+          <span class="terrace__marker">4</span>
+          <div class="terrace__card">
+            <p class="terrace__stage">Junior School &middot; Grade 7&ndash;9</p>
+            <h3 class="terrace__name">First Harvest</h3>
+            <p class="terrace__age">Ages 12&ndash;14</p>
+            <p class="terrace__desc">Learning areas sharpen toward pathway choices, preparing every learner for the transition into Senior School.</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     FEATURES — WHY FAMILIES CHOOSE US
+     ============================================================ -->
+<section class="features" id="why-us">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="eyebrow">Why Families Choose Us</p>
+      <h2>What a term here actually looks like</h2>
+    </div>
+    <div class="features__grid reveal">
+      <div class="feature">
+        <div class="feature__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+        <h3>Small, Known Classes</h3>
+        <p>Class sizes kept deliberately small, so every teacher can call each learner by name — and notice when something's off long before report day.</p>
+      </div>
+      <div class="feature">
+        <div class="feature__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></svg></div>
+        <h3>CBC-Trained Teachers</h3>
+        <p>A teaching staff trained specifically on the Competency-Based Curriculum — not adapting old notes, but teaching the way CBC was designed to be taught.</p>
+      </div>
+      <div class="feature">
+        <div class="feature__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 3 7v6c0 5 4 9 9 9s9-4 9-9V7l-9-5Z"/></svg></div>
+        <h3>A Safe Day-School Rhythm</h3>
+        <p>Class hours run 8:00&nbsp;AM&ndash;3:30&nbsp;PM, with co-curricular activities to 4:45&nbsp;PM. Every learner is back home with family the same evening.</p>
+      </div>
+      <div class="feature">
+        <div class="feature__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 1 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78Z"/></svg></div>
+        <h3>Rooted in Bonyamatuta Cha</h3>
+        <p>Generations of local families have walked these paths to school. We're not a school that arrived in the community — we grew up inside it.</p>
+      </div>
+      <div class="feature">
+        <div class="feature__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6"/></svg></div>
+        <h3>A Full Co-Curricular Life</h3>
+        <p>Sports, music, drama, and clubs aren't an afterthought — they're where a lot of the real character-building happens, every single week.</p>
+      </div>
+      <div class="feature">
+        <div class="feature__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V10M18 20V4M6 20v-6"/></svg></div>
+        <h3>Better Your Best, Lived Daily</h3>
+        <p>Our motto shows up in how progress gets discussed at school — measured against each child's own last term, not just a class ranking.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     SCHOOL LIFE
+     ============================================================ -->
+<section id="school-life">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="eyebrow">School Life</p>
+      <h2>Beyond the timetable</h2>
+    </div>
+    <div class="life__grid reveal">
+      <div class="life-tile">
+        <div class="life-tile__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 6 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-6-3.8-9s1.3-6.3 3.8-9Z"/></svg></div>
+        <h3>Sports &amp; Athletics</h3>
+        <p>Football, netball, athletics</p>
+      </div>
+      <div class="life-tile">
+        <div class="life-tile__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></div>
+        <h3>Music &amp; Drama</h3>
+        <p>Festival prep, choir, theatre</p>
+      </div>
+      <div class="life-tile">
+        <div class="life-tile__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 4 13a7 7 0 0 1 7-7c0 6 4 10 10 10a7 7 0 0 1-10 4Z"/></svg></div>
+        <h3>4-K &amp; Environment Club</h3>
+        <p>Tree nurseries, school gardens</p>
+      </div>
+      <div class="life-tile">
+        <div class="life-tile__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10Z"/></svg></div>
+        <h3>Debate &amp; Public Speaking</h3>
+        <p>Building confident voices</p>
+      </div>
+      <div class="life-tile">
+        <div class="life-tile__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></svg></div>
+        <h3>Monday Assembly</h3>
+        <p>Mentorship &amp; values time</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     TESTIMONIALS
+     ============================================================ -->
+<section class="testimonials">
+  <div class="container">
+    <div class="section-head center reveal" style="margin-left:auto;margin-right:auto;">
+      <p class="eyebrow eyebrow--on-dark" style="justify-content:center;">From Our Families</p>
+      <h2>What parents in Bonyamatuta Cha say</h2>
+    </div>
+
+    <div class="t-carousel reveal">
+      <div class="t-track" id="tTrack">
+        <div class="t-slide is-active">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M7.5 6C4.5 6 2 8.5 2 11.5S4.5 17 7.5 17c.4 0 .8 0 1.1-.1-.7 2-2.3 3.6-4.3 4.3l.5 1.3c3.6-1.2 6.2-4.7 6.2-8.5V11c0-2.8-1.6-5-3.5-5Zm10 0c-3 0-5.5 2.5-5.5 5.5S14.5 17 17.5 17c.4 0 .8 0 1.1-.1-.7 2-2.3 3.6-4.3 4.3l.5 1.3c3.6-1.2 6.2-4.7 6.2-8.5V11c0-2.8-1.6-5-3.5-5Z"/></svg>
+          <p>My daughter used to dread maths. A year into Upper Primary here and she's the one explaining her CBC projects to me at the table. The teachers don't just teach — they follow up.</p>
+          <p class="t-slide__by">Parent, Grade 5 &middot; Bonyamatuta Cha</p>
+        </div>
+        <div class="t-slide">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M7.5 6C4.5 6 2 8.5 2 11.5S4.5 17 7.5 17c.4 0 .8 0 1.1-.1-.7 2-2.3 3.6-4.3 4.3l.5 1.3c3.6-1.2 6.2-4.7 6.2-8.5V11c0-2.8-1.6-5-3.5-5Zm10 0c-3 0-5.5 2.5-5.5 5.5S14.5 17 17.5 17c.4 0 .8 0 1.1-.1-.7 2-2.3 3.6-4.3 4.3l.5 1.3c3.6-1.2 6.2-4.7 6.2-8.5V11c0-2.8-1.6-5-3.5-5Z"/></svg>
+          <p>What I like is how small the school still feels even as my son moves toward Grade 9. Nobody is just a name on a register — the head teacher knows him.</p>
+          <p class="t-slide__by">Parent, Grade 8 &middot; Junior School</p>
+        </div>
+        <div class="t-slide">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M7.5 6C4.5 6 2 8.5 2 11.5S4.5 17 7.5 17c.4 0 .8 0 1.1-.1-.7 2-2.3 3.6-4.3 4.3l.5 1.3c3.6-1.2 6.2-4.7 6.2-8.5V11c0-2.8-1.6-5-3.5-5Zm10 0c-3 0-5.5 2.5-5.5 5.5S14.5 17 17.5 17c.4 0 .8 0 1.1-.1-.7 2-2.3 3.6-4.3 4.3l.5 1.3c3.6-1.2 6.2-4.7 6.2-8.5V11c0-2.8-1.6-5-3.5-5Z"/></svg>
+          <p>She started in Pre-Primary barely speaking up in class. Now she comes home singing everything she's learned that day. That change alone was worth it.</p>
+          <p class="t-slide__by">Parent, Pre-Primary</p>
+        </div>
+      </div>
+      <div class="t-controls">
+        <button class="t-arrow" id="tPrev" aria-label="Previous testimonial"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+        <div class="t-dots" id="tDots"></div>
+        <button class="t-arrow" id="tNext" aria-label="Next testimonial"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     ADMISSIONS
+     ============================================================ -->
+<section id="admissions">
+  <div class="container admissions">
+    <div class="reveal">
+      <p class="eyebrow">Admissions</p>
+      <h2 style="margin-bottom:8px;">Joining is a short, unhurried process</h2>
+      <p class="lead" style="margin-bottom:12px;">No agents, no long queues — just a conversation, a visit, and a place for your child.</p>
+      <div class="steps" style="margin-top:24px;">
+        <div class="step">
+          <span class="step__num">1</span>
+          <div>
+            <h3>Enquire</h3>
+            <p>Call, WhatsApp, or visit our office to ask about a place in your child's grade.</p>
+          </div>
+        </div>
+        <div class="step">
+          <span class="step__num">2</span>
+          <div>
+            <h3>Visit the School</h3>
+            <p>Walk through the classrooms, meet a class teacher, and get a real feel for a school day here.</p>
+          </div>
+        </div>
+        <div class="step">
+          <span class="step__num">3</span>
+          <div>
+            <h3>Assessment &amp; Interview</h3>
+            <p>A short, friendly conversation with the learner and parent — not a test to fail.</p>
+          </div>
+        </div>
+        <div class="step">
+          <span class="step__num">4</span>
+          <div>
+            <h3>Enrollment</h3>
+            <p>Complete registration and receive the current fee structure and school calendar.</p>
+          </div>
+        </div>
+      </div>
+      <div class="admissions__cta">
+        <a href="#contact" class="btn btn-clay">Start an Enquiry</a>
+      </div>
+    </div>
+
+    <div class="reveal">
+      <div class="faq" id="faqList">
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">Which grades do you admit?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
+          <div class="faq-a"><p>We admit learners across the full CBC pathway on this campus — Pre-Primary (PP1&ndash;PP2) through Junior School (Grade 9).</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">Do you admit learners mid-year?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
+          <div class="faq-a"><p>Yes, subject to space in the specific grade. Reach out to our office and we'll confirm availability quickly.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">What are your school hours?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
+          <div class="faq-a"><p>Class hours run 8:00&nbsp;AM to 3:30&nbsp;PM, with games, clubs, and co-curricular activities continuing until 4:45&nbsp;PM.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">Is transport available?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
+          <div class="faq-a"><p>Speak to our office about transport arrangements for your specific area — options vary by route.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">How do I get the fee structure?</button>
+          <div class="faq-a"><p>Message us on WhatsApp or use the enquiry form below and we'll send the current fee structure directly.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     CONTACT
+     ============================================================ -->
+<section class="contact" id="contact">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="eyebrow">Get In Touch</p>
+      <h2>Come see the school for yourself</h2>
+    </div>
+    <div class="contact__grid" style="display:grid;grid-template-columns:0.95fr 1.05fr;gap:56px;">
+      <div class="contact__info reveal">
+        <div class="info-row">
+          <div class="info-row__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 1 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78Z"/></svg></div>
+          <div>
+            <h3>Our Campus</h3>
+            <p>Bonyamatuta Cha, West Mugirango Constituency<br>Nyamira County, Kenya</p>
+            <a class="map-link" href="https://www.google.com/maps?q=-0.55979,34.937284" target="_blank" rel="noopener">
+              Get Directions
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg>
+            </a>
+          </div>
+        </div>
+        <div class="info-row">
+          <div class="info-row__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.362 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0 1 22 16.92Z"/></svg></div>
+          <div>
+            <h3>Call or WhatsApp</h3>
+            <p><a href="tel:+254712345678">+254 712 345 678</a><br><span style="font-size:0.82rem;">(sample number — replace with the school's line)</span></p>
+          </div>
+        </div>
+        <div class="info-row">
+          <div class="info-row__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4Z"/><path d="M4 6l8 7 8-7"/></svg></div>
+          <div>
+            <h3>Email</h3>
+            <p><a href="mailto:[email protected]">[email protected]</a></p>
+          </div>
+        </div>
+        <div class="info-row">
+          <div class="info-row__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div>
+          <div>
+            <h3>Office Hours</h3>
+            <p>Monday &ndash; Friday, 8:00&nbsp;AM &ndash; 4:45&nbsp;PM</p>
+            <div class="social-row">
+              <a class="social-btn" href="https://www.facebook.com/p/ALIMO-Nyamira-Academy-100076248069860/" target="_blank" rel="noopener" aria-label="Facebook">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 22v-8.4h2.8l.4-3.3h-3.2V8.1c0-.95.27-1.6 1.63-1.6H17V3.5c-.3-.04-1.3-.13-2.48-.13-2.45 0-4.13 1.5-4.13 4.24v2.36H7.6v3.3h2.8V22h3.1Z"/></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="reveal">
+        <div class="form-card">
+          <form id="enquiryForm">
+            <div class="form-row">
+              <label for="fName">Parent / Guardian Name</label>
+              <input type="text" id="fName" name="fName" required placeholder="e.g. Grace Mokeira">
+            </div>
+            <div class="form-two">
+              <div class="form-row">
+                <label for="fPhone">Phone Number</label>
+                <input type="tel" id="fPhone" name="fPhone" required placeholder="07XX XXX XXX">
+              </div>
+              <div class="form-row">
+                <label for="fGrade">Grade of Interest</label>
+                <select id="fGrade" name="fGrade" required>
+                  <option value="">Select grade</option>
+                  <option>Pre-Primary (PP1&ndash;PP2)</option>
+                  <option>Lower Primary (Grade 1&ndash;3)</option>
+                  <option>Upper Primary (Grade 4&ndash;6)</option>
+                  <option>Junior School (Grade 7&ndash;9)</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-row">
+              <label for="fMsg">Message</label>
+              <textarea id="fMsg" name="fMsg" placeholder="Tell us a little about your child, or ask us anything…"></textarea>
+            </div>
+            <button type="submit" class="btn btn-clay btn-block">
+              Send Enquiry via WhatsApp
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.36 7.56L3 21l2.05-5.51A8.5 8.5 0 1 1 21 11.5Z"/></svg>
+            </button>
+            <p class="form-status" id="formStatus"></p>
+            <p class="form-note">We typically respond within one working day.</p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     FOOTER
+     ============================================================ -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-top">
+      <div>
+        <div class="footer-brand">
+          <span class="brand__mark">A</span>
+          <span>Alimo Nyamira Academy</span>
+        </div>
+        <p class="footer-motto">&ldquo;Better Your Best.&rdquo;</p>
+        <p style="max-width:34ch;font-size:0.92rem;">A CBC day school in Bonyamatuta Cha, West Mugirango, Nyamira County — Pre-Primary through Junior School.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#pathway">CBC Journey</a></li>
+          <li><a href="#school-life">School Life</a></li>
+          <li><a href="#admissions">Admissions</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <ul>
+          <li>Bonyamatuta Cha, Nyamira County</li>
+          <li><a href="tel:+254712345678">+254 712 345 678</a></li>
+          <li><a href="mailto:[email protected]">[email protected]</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; <span id="year"></span> Alimo Nyamira Academy. All rights reserved.</p>
+      <p>Built with care for the Bonyamatuta Cha community.</p>
+    </div>
   </div>
 </footer>
-<div class="disclaimer">
-  AfyaCheck is an independent information platform. We are not affiliated with the Social Health Authority (SHA), the Ministry of Health, or the Kenyan government.
-  Information on this site is based on publicly available official SHA tariffs and documents. For official SHA guidance, always visit sha.go.ke or call 0800 720 601.
-  SHA benefits and tariffs may change — always verify with SHA directly before making healthcare decisions.
+
+<!-- ============================================================
+     FLOATING ACTIONS
+     ============================================================ -->
+<div class="float-actions">
+  <button class="fab fab-top" id="backToTop" aria-label="Back to top">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 15l-6-6-6 6"/></svg>
+  </button>
+  <a class="fab fab-whatsapp" id="floatWhatsapp" href="#" aria-label="Chat on WhatsApp" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.36 7.56L3 21l2.05-5.51A8.5 8.5 0 1 1 21 11.5Z"/><path d="M8.5 10.5c.5 2.5 2.5 4.5 5 5"/></svg>
+  </a>
 </div>
 
 <script>
-// CALCULATOR
-function calculate() {
-  const type = document.getElementById('empType').value;
-  const salary = parseFloat(document.getElementById('salaryInput').value) || 0;
-  const result = document.getElementById('calcResult');
-  let monthly, employer, total, annual;
+(function(){
+  // ---- config: placeholder WhatsApp number, swap for the school's real one ----
+  var WHATSAPP_NUMBER = "254712345678";
 
-  if (type === 'unemployed') {
-    monthly = 300;
-    employer = 0;
-    total = 300;
-    annual = 3600;
-    document.getElementById('employer').textContent = 'N/A';
-  } else if (type === 'self') {
-    const calc = Math.max(salary * 0.0275, 300);
-    monthly = Math.round(calc);
-    employer = 0;
-    total = monthly;
-    annual = monthly * 12;
-    document.getElementById('employer').textContent = 'N/A (self-employed)';
+  var waLink = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent("Hello Alimo Nyamira Academy, I'd like to enquire about admission.");
+  document.getElementById("heroWhatsapp").href = waLink;
+  document.getElementById("floatWhatsapp").href = waLink;
+
+  // ---- sticky header ----
+  var header = document.getElementById("siteHeader");
+  function onScroll(){
+    header.classList.toggle("is-scrolled", window.scrollY > 12);
+    var top = document.getElementById("backToTop");
+    top.classList.toggle("is-visible", window.scrollY > 600);
+  }
+  document.addEventListener("scroll", onScroll, {passive:true});
+  onScroll();
+
+  // ---- mobile nav ----
+  var navToggle = document.getElementById("navToggle");
+  var navLinks = document.getElementById("navLinks");
+  navToggle.addEventListener("click", function(){
+    var open = navLinks.classList.toggle("is-open");
+    navToggle.setAttribute("aria-expanded", open ? "true" : "false");
+  });
+  navLinks.querySelectorAll("a").forEach(function(a){
+    a.addEventListener("click", function(){
+      navLinks.classList.remove("is-open");
+      navToggle.setAttribute("aria-expanded", "false");
+    });
+  });
+
+  // ---- back to top ----
+  document.getElementById("backToTop").addEventListener("click", function(){
+    window.scrollTo({top:0, behavior:"smooth"});
+  });
+
+  // ---- scroll reveal ----
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var revealEls = document.querySelectorAll(".reveal");
+  if("IntersectionObserver" in window && !reduceMotion){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting){
+          entry.target.classList.add("is-visible");
+          io.unobserve(entry.target);
+        }
+      });
+    }, {threshold:0.14, rootMargin:"0px 0px -40px 0px"});
+    revealEls.forEach(function(el){ io.observe(el); });
   } else {
-    const emp = Math.max(salary * 0.0275, 300);
-    monthly = Math.round(emp);
-    employer = Math.round(emp);
-    total = monthly + employer;
-    annual = monthly * 12;
-    document.getElementById('employer').textContent = 'KSh ' + employer.toLocaleString();
+    revealEls.forEach(function(el){ el.classList.add("is-visible"); });
   }
 
-  document.getElementById('monthly').textContent = 'KSh ' + monthly.toLocaleString();
-  document.getElementById('total').textContent = 'KSh ' + total.toLocaleString();
-  document.getElementById('annual').textContent = 'KSh ' + annual.toLocaleString();
+  // ---- testimonial carousel ----
+  var slides = Array.prototype.slice.call(document.querySelectorAll(".t-slide"));
+  var dotsWrap = document.getElementById("tDots");
+  var current = 0;
+  var timer;
 
-  result.classList.add('show');
-}
+  slides.forEach(function(_, i){
+    var dot = document.createElement("button");
+    dot.className = "t-dot" + (i === 0 ? " is-active" : "");
+    dot.setAttribute("aria-label", "Go to testimonial " + (i+1));
+    dot.addEventListener("click", function(){ goTo(i); resetTimer(); });
+    dotsWrap.appendChild(dot);
+  });
+  var dots = Array.prototype.slice.call(dotsWrap.children);
 
-document.getElementById('empType').addEventListener('change', function() {
-  document.getElementById('salaryRow').style.display =
-    this.value === 'unemployed' ? 'none' : 'block';
-  document.getElementById('calcResult').classList.remove('show');
-});
+  function goTo(i){
+    slides[current].classList.remove("is-active");
+    dots[current].classList.remove("is-active");
+    current = (i + slides.length) % slides.length;
+    slides[current].classList.add("is-active");
+    dots[current].classList.add("is-active");
+  }
+  function next(){ goTo(current + 1); }
+  function prev(){ goTo(current - 1); }
+  function resetTimer(){
+    clearInterval(timer);
+    if(!reduceMotion){ timer = setInterval(next, 6500); }
+  }
+  document.getElementById("tNext").addEventListener("click", function(){ next(); resetTimer(); });
+  document.getElementById("tPrev").addEventListener("click", function(){ prev(); resetTimer(); });
+  var carousel = document.querySelector(".t-carousel");
+  carousel.addEventListener("mouseenter", function(){ clearInterval(timer); });
+  carousel.addEventListener("mouseleave", resetTimer);
+  resetTimer();
 
-// BENEFITS DATA
-const benefits = [
-  { name: "Normal Delivery & Newborn Care", fund: "shif", amount: "KSh 10,000", level: "Level 4–6 hospitals", note: "Includes midwifery, ward stay up to 48 hours, newborn immunisation" },
-  { name: "Caesarean Section (C-Section)", fund: "shif", amount: "KSh 28,000+", level: "Level 4–6 hospitals", note: "Emergency C-sections also covered under ECCIF" },
-  { name: "Cancer Treatment", fund: "eccif", amount: "KSh 300,000/yr", level: "Level 5–6 hospitals", note: "Plus KSh 100,000 for diagnostics. Treatment abroad up to KSh 500,000/yr" },
-  { name: "Open Heart Surgery", fund: "eccif", amount: "KSh 952,000", level: "Level 6 hospitals", note: "Up from NHIF's maximum of KSh 450,000" },
-  { name: "Kidney Transplant", fund: "eccif", amount: "KSh 480,000+", level: "Level 6 hospitals", note: "Covers donor nephrectomy, pre-transplant evaluation, and post-operative care" },
-  { name: "Dialysis (per session)", fund: "eccif", amount: "KSh 32,600", level: "Level 4–6 hospitals", note: "Hemodiafiltration rates may vary. Chronic dialysis patients covered" },
-  { name: "Outpatient Doctor Visit", fund: "phf", amount: "Free", level: "Level 2–3 facilities", note: "KSh 900 capitation per person per year covers unlimited visits" },
-  { name: "Ambulance (within 25km)", fund: "eccif", amount: "KSh 4,500", level: "All Kenya", note: "Beyond 25km: KSh 75 per km. Call the National Ambulance Call Centre" },
-  { name: "Inpatient Hospital Stay", fund: "shif", amount: "Per tariff", level: "Level 4–6 hospitals", note: "Includes bed, nursing care, diagnostics, specialist consultations" },
-  { name: "Dental Treatment", fund: "shif", amount: "Covered", level: "Level 4–6 hospitals", note: "Consultation, root canal, crowns, fillings, X-rays, extractions" },
-  { name: "Optical / Eye Care", fund: "shif", amount: "Covered", level: "Level 4–6 hospitals", note: "Eye testing, glasses for refractive errors, frames and lenses" },
-  { name: "Mental Health Care", fund: "shif", amount: "Covered", level: "Level 4–6 hospitals", note: "Inpatient and outpatient mental health services included" },
-  { name: "Major Trauma", fund: "eccif", amount: "Up to KSh 93,163", level: "All hospitals", note: "KSh 13,614 for diagnostics + KSh 79,549 for treatment" },
-  { name: "Cardiac Arrest Emergency", fund: "eccif", amount: "Up to KSh 102,915", level: "All hospitals", note: "KSh 5,015 for investigations + KSh 97,900 for management" },
-  { name: "Antenatal Care", fund: "shif", amount: "Covered", level: "Level 4–6 hospitals", note: "Checkups, tests, scans, supplements throughout pregnancy" },
-  { name: "PET Scan / PSMA Scan", fund: "eccif", amount: "Fully Covered", level: "Level 6 hospitals", note: "SHA covers these in full — a significant upgrade from NHIF" },
-  { name: "Surgical Procedures", fund: "shif", amount: "Per tariff", level: "Level 4–6 hospitals", note: "All procedures including minor, major and specialized surgeries" },
-  { name: "Overseas Treatment", fund: "shif", amount: "KSh 500,000/yr", level: "International", note: "For conditions not treatable in Kenya. Covers patient and organ donor" },
-];
+  // ---- FAQ accordion ----
+  document.querySelectorAll(".faq-item").forEach(function(item){
+    var btn = item.querySelector(".faq-q");
+    var panel = item.querySelector(".faq-a");
+    btn.addEventListener("click", function(){
+      var isOpen = item.classList.contains("is-open");
+      item.classList.toggle("is-open", !isOpen);
+      btn.setAttribute("aria-expanded", !isOpen ? "true" : "false");
+      panel.style.maxHeight = !isOpen ? panel.scrollHeight + "px" : "0px";
+    });
+  });
 
-function renderBenefits(list) {
-  const grid = document.getElementById('benefitsGrid');
-  grid.innerHTML = list.map(b => `
-    <div class="benefit-card">
-      <div class="benefit-top">
-        <div class="benefit-name">${b.name}</div>
-        <div class="benefit-fund ${b.fund}">${b.fund.toUpperCase()}</div>
-      </div>
-      <div class="benefit-amount">${b.amount}</div>
-      <div class="benefit-level">📍 ${b.level}</div>
-      <div class="benefit-note">ℹ️ ${b.note}</div>
-    </div>
-  `).join('');
-}
+  // ---- contact form -> WhatsApp ----
+  var form = document.getElementById("enquiryForm");
+  var status = document.getElementById("formStatus");
+  form.addEventListener("submit", function(e){
+    e.preventDefault();
+    var name = document.getElementById("fName").value.trim();
+    var phone = document.getElementById("fPhone").value.trim();
+    var grade = document.getElementById("fGrade").value;
+    var msg = document.getElementById("fMsg").value.trim();
 
-function filterBenefits() {
-  const q = document.getElementById('benefitSearch').value.toLowerCase();
-  const filtered = q ? benefits.filter(b =>
-    b.name.toLowerCase().includes(q) ||
-    b.note.toLowerCase().includes(q) ||
-    b.fund.toLowerCase().includes(q)
-  ) : benefits;
-  renderBenefits(filtered);
-}
+    if(!name || !phone || !grade){
+      status.textContent = "Please fill in your name, phone number, and grade of interest.";
+      status.classList.remove("ok");
+      return;
+    }
 
-renderBenefits(benefits);
+    var text = "Hello Alimo Nyamira Academy,\n\n" +
+      "Name: " + name + "\n" +
+      "Phone: " + phone + "\n" +
+      "Grade of interest: " + grade +
+      (msg ? "\nMessage: " + msg : "");
 
-// FAQ DATA
-const faqs = [
-  {
-    q: "Does my NHIF registration automatically convert to SHA?",
-    a: "No. NHIF was officially phased out on 1st October 2024. Your old NHIF number and card no longer work. You must register freshly with SHA at afyayangu.go.ke or by dialling *147#. This catches many people off guard when they arrive at a hospital expecting coverage."
-  },
-  {
-    q: "The hospital said SHA won't cover me. What do I do?",
-    a: "First confirm your SHA registration is active and your contributions are up to date. If they are and you're still being denied, ask the hospital for a written reason. Then report it to SHA at complaints@sha.go.ke or call 0800 720 601. Some hospitals have unlawfully denied eligible patients."
-  },
-  {
-    q: "Are my spouse and children automatically covered under my SHA?",
-    a: "No. You must manually add each dependent. Your spouse requires a marriage certificate. Children under 18 need birth certificates. Children aged 21–25 need proof of school enrolment. Children over 18 must first register their own SHA account before you can link them as a dependent."
-  },
-  {
-    q: "What's the difference between SHA and SHIF?",
-    a: "SHA (Social Health Authority) is the government body that manages the whole system. SHIF (Social Health Insurance Fund) is one of the three funds within SHA — it's the one funded by your 2.75% monthly contribution and covers Level 4–6 hospital services. SHA also manages the PHF (free primary care) and ECCIF (emergencies and critical illness)."
-  },
-  {
-    q: "I'm self-employed. How much do I pay?",
-    a: "You complete a means test on the SHA portal that assesses your household income, size, assets and expenses. Your monthly premium starts at KSh 300 and goes up based on your declared income. Important: answer honestly based on actual income — overestimating leads to a higher premium that you're legally obligated to pay."
-  },
-  {
-    q: "What happens if I miss my monthly SHA payment?",
-    a: "Missing payments attracts a 2% penalty on unpaid amounts. More critically, you may be unable to access SHIF-covered services at Level 4–6 hospitals until you're up to date. Primary care at Level 2–3 facilities remains free regardless, as it's government funded through the PHF."
-  },
-  {
-    q: "Does SHA cover treatment abroad?",
-    a: "Yes, but only for conditions that cannot be treated in Kenya. The cover is up to KSh 500,000 per person per year through SHIF, and covers both the patient and organ donor where applicable. You need prior authorisation from SHA before travelling for treatment."
-  },
-  {
-    q: "Can a private hospital refuse to accept SHA?",
-    a: "An SHA-contracted hospital cannot legally refuse an eligible member. However, some private hospitals suspended services over delayed SHA payments. If refused, ask if the hospital is SHA-contracted. If yes, get the refusal in writing and report it to SHA. If no, they are not obligated to accept SHA."
-  },
-];
+    window.open("https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(text), "_blank");
+    status.textContent = "Opening WhatsApp with your enquiry…";
+    status.classList.add("ok");
+  });
 
-const faqGrid = document.getElementById('faqGrid');
-faqGrid.innerHTML = faqs.map((f, i) => `
-  <div class="faq-item" id="faq-${i}">
-    <div class="faq-q" onclick="toggleFaq(${i})">
-      ${f.q}
-      <div class="icon">+</div>
-    </div>
-    <div class="faq-a">${f.a}</div>
-  </div>
-`).join('');
-
-function toggleFaq(i) {
-  const item = document.getElementById('faq-' + i);
-  item.classList.toggle('open');
-}
-
-function submitForm() {
-  alert('Thank you! Your question has been received. We will respond within 24 hours.\n\nFor urgent SHA issues, call 0800 720 601 (toll-free) or email complaints@sha.go.ke');
-}
+  // ---- footer year ----
+  document.getElementById("year").textContent = new Date().getFullYear();
+})();
 </script>
 </body>
 </html>
